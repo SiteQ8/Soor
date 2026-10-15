@@ -6,6 +6,9 @@ name: iOS screenshots
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   shots:
     runs-on: macos-latest

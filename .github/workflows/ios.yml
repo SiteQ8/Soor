@@ -17,6 +17,9 @@ on:
 #   ASC_ISSUER_ID        App Store Connect API issuer id
 #   ASC_KEY_P8           the App Store Connect API .p8 key contents
 
+permissions:
+  contents: read
+
 jobs:
   upload:
     runs-on: macos-latest
