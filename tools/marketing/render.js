@@ -2,7 +2,7 @@
 //   node tools/marketing/render.js
 // Each image is a real screenshot of the app inside the identity: exact sizes,
 // square 1080x1080 for posts, story 1080x1920, wide 1920x1080 for covers.
-const { chromium } = require('/home/claude/.npm-global/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 const sizes = { square: [1080, 1080], story: [1080, 1920], wide: [1920, 1080] };
