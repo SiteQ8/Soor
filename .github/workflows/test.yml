@@ -57,6 +57,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
+      # Maven Central turns a busy runner away now and then, and Gradle reads that as a missing library
+      - name: Fetch the libraries, and wait when the repository is busy
+        working-directory: android
+        run: for i in 1 2 3 4; do ./gradlew :app:dependencies --no-daemon -q > /dev/null && break; sleep $((i * 40)); done
       - name: Kotlin engine parity tests (shared vectors)
         working-directory: android
         run: ./gradlew :app:testDebugUnitTest --no-daemon
@@ -69,6 +74,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
+      # Maven Central turns a busy runner away now and then, and Gradle reads that as a missing library
+      - name: Fetch the libraries, and wait when the repository is busy
+        working-directory: android
+        run: for i in 1 2 3 4; do ./gradlew :app:dependencies --no-daemon -q > /dev/null && break; sleep $((i * 40)); done
       - name: Assemble the Android app
         working-directory: android
         run: ./gradlew :app:assembleDebug --no-daemon
