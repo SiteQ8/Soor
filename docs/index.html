@@ -82,7 +82,7 @@
       </div>
       <div>
         <dt><span class="ar">المنافذ الخطرة</span><span class="en">Risky ports</span></dt>
-        <dd class="ar">تحكم عن بعد مكشوف، ومنفذ تصحيح الأخطاء في صناديق أندرويد، ومشاركة ملفات بلا كلمة مرور.</dd>
+        <dd class="ar">تحكم عن بعد مكشوف، ومنفذ تصحيح الأخطاء في أجهزة البث بنظام أندرويد، ومشاركة ملفات بلا كلمة مرور.</dd>
         <dd class="en">Exposed remote control, the debug port on Android boxes, and file shares with no password.</dd>
       </div>
       <div>
@@ -139,7 +139,7 @@
 <section id="engines">
   <div class="wrap ar">
     <h2>شودان وأمثاله</h2>
-    <p class="lede">شودان محرك بحث أطلقه جون ماذرلي عام 2009، لكنه لا يفهرس صفحات المواقع كما يفعل جوجل، بل يفهرس الأجهزة المتصلة بالإنترنت، كالراوترات والكاميرات والخوادم وأجهزة التخزين وأنظمة التحكم الصناعية، فيسجل ما يعلنه كل جهاز عن نفسه ويتيحه لمن يبحث.</p>
+    <p class="lede">شودان محرك بحث أطلقه جون ماذرلي عام 2009، لكنه لا يفهرس صفحات المواقع كما يفعل Google، بل يفهرس الأجهزة المتصلة بالإنترنت، كالراوترات والكاميرات والخوادم وأجهزة التخزين وأنظمة التحكم الصناعية، فيسجل ما يعلنه كل جهاز عن نفسه ويتيحه لمن يبحث.</p>
 
     <h3>كيف يجدها</h3>
     <ol class="pipeline">
@@ -149,10 +149,10 @@
       <li><b>يتيحه للبحث</b><span>يضيف ما سجله إلى فهرس يبحث فيه من شاء بحسب الدولة أو نوع الجهاز أو المنفذ، ثم يعيد الدورة فيمر على الإنترنت كله مرة في الأسبوع على الأقل.</span></li>
     </ol>
 
-    <h3>ما تقوله القياسات</h3>
+    <h3>قياسات منشورة</h3>
     <dl class="facts">
       <div><dt>5 دقائق</dt><dd>تكفي أغلب الماسحات المعروفة لتصل إلى جهاز جديد يتصل بالإنترنت، بحسب قياس أجرته GreyNoise عام 2024.</dd><dd class="src"><a href="https://www.greynoise.io/blog/checking-it-twice-profiling-benign-internet-scanners----2024-edition" rel="noopener">المصدر</a></dd></div>
-      <div><dt>45 دقيقة</dt><dd>يحتاج إليها حاسوب واحد ليفحص عناوين الإنترنت كلها على منفذ واحد، وتنزل إلى نحو خمس دقائق باتصال أسرع، كما أثبت باحثو جامعة ميشيغان عام 2013.</dd><dd class="src"><a href="https://zmap.io/paper.pdf" rel="noopener">المصدر</a></dd></div>
+      <div><dt>45 دقيقة</dt><dd>احتاج إليها حاسوب واحد عام 2013 ليفحص عناوين الإنترنت كلها على منفذ واحد في تجربة لباحثي جامعة ميشيغان، ثم نزلت المدة إلى نحو خمس دقائق باتصال أسرع.</dd><dd class="src"><a href="https://zmap.io/paper.pdf" rel="noopener">المصدر</a></dd></div>
       <div><dt>كل أسبوع</dt><dd>يمر شودان على الإنترنت كله مرة على الأقل، وماسحاته لا تتوقف.</dd><dd class="src"><a href="https://help.shodan.io/mastery/data_timeline" rel="noopener">المصدر</a></dd></div>
       <div><dt>24 ساعة</dt><dd>تكفي لتظهر التغييرات في نتائج شودان وCensys بعد رصدها، بحسب دراسة علمية نشرت عام 2021.</dd><dd class="src"><a href="https://www.ndss-symposium.org/wp-content/uploads/madweb2021_23009_paper.pdf" rel="noopener">المصدر</a></dd></div>
       <div><dt>62 زوجا</dt><dd>من أسماء المستخدمين وكلمات المرور الافتراضية، وهي كل ما احتاج إليه برنامج ميراي عام 2016 ليسيطر على مئات الآلاف من الكاميرات والراوترات.</dd><dd class="src"><a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets" rel="noopener">المصدر</a></dd></div>
@@ -166,10 +166,10 @@
 
     <h3>ماذا تفعل</h3>
     <ul class="todo">
-      <li>لا تمرر منافذ أجهزتك إلى الإنترنت، وأوقف UPnP في الراوتر إن لم تحتج إليه</li>
-      <li>غير كلمة مرور المصنع في كل جهاز فور تركيبه</li>
-      <li>حدث برامج الراوتر والكاميرات وأجهزة البث باستمرار</li>
-      <li>افحص شبكتك من الداخل بسور، وابحث في شودان عن عنوان بيتك وحده لترى ما سجله عنه</li>
+      <li>لا تمرر منافذ أجهزتك إلى الإنترنت، وأوقف UPnP في الراوتر إن لم تحتج إليه.</li>
+      <li>غير كلمة مرور المصنع في كل جهاز فور تركيبه.</li>
+      <li>حدث برامج الراوتر والكاميرات وأجهزة البث باستمرار.</li>
+      <li>افحص شبكتك من الداخل بسور، وابحث في شودان عن عنوان بيتك وحده لترى ما سجله عنه.</li>
     </ul>
     <p class="muted">لا يتصل سور بهذه المحركات ولا يرسل إليها شيئا، فهو يرى من داخل شبكتك ما قد تراه هي من خارجها.</p>
 
@@ -197,10 +197,10 @@
       <li><b>Makes it searchable</b><span>It adds the record to an index anyone can search by country, device type or port, then starts again and covers the whole internet at least once a week.</span></li>
     </ol>
 
-    <h3>What the measurements say</h3>
+    <h3>Published measurements</h3>
     <dl class="facts">
       <div><dt>5 minutes</dt><dd>is enough for most known scanners to reach a new device that comes online, according to a 2024 measurement by GreyNoise.</dd><dd class="src"><a href="https://www.greynoise.io/blog/checking-it-twice-profiling-benign-internet-scanners----2024-edition" rel="noopener">Source</a></dd></div>
-      <div><dt>45 minutes</dt><dd>is what one computer needs to scan every internet address on one port, and a faster link brings it to about five, as University of Michigan researchers showed in 2013.</dd><dd class="src"><a href="https://zmap.io/paper.pdf" rel="noopener">Source</a></dd></div>
+      <div><dt>45 minutes</dt><dd>is what one computer needed to scan every internet address on one port, as University of Michigan researchers showed in 2013. A faster link later brought it to about five.</dd><dd class="src"><a href="https://zmap.io/paper.pdf" rel="noopener">Source</a></dd></div>
       <div><dt>Every week</dt><dd>Shodan covers the whole internet at least once, and its scanners never stop.</dd><dd class="src"><a href="https://help.shodan.io/mastery/data_timeline" rel="noopener">Source</a></dd></div>
       <div><dt>24 hours</dt><dd>is enough for changes to show up in Shodan and Censys results once seen, according to a 2021 academic study.</dd><dd class="src"><a href="https://www.ndss-symposium.org/wp-content/uploads/madweb2021_23009_paper.pdf" rel="noopener">Source</a></dd></div>
       <div><dt>62 pairs</dt><dd>of default usernames and passwords were all the Mirai malware needed in 2016 to take over hundreds of thousands of cameras and routers.</dd><dd class="src"><a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets" rel="noopener">Source</a></dd></div>
@@ -214,10 +214,10 @@
 
     <h3>What to do</h3>
     <ul class="todo">
-      <li>Do not forward your devices' ports to the internet, and turn off UPnP on the router if you do not need it</li>
-      <li>Change the factory password on every device as soon as you set it up</li>
-      <li>Keep the router, cameras and streaming boxes updated</li>
-      <li>Check your network from inside with Soor, and look up your own home address on Shodan, only yours, to see what it has recorded</li>
+      <li>Do not forward your devices' ports to the internet, and turn off UPnP on the router if you do not need it.</li>
+      <li>Change the factory password on every device as soon as you set it up.</li>
+      <li>Keep the router, cameras and streaming boxes updated.</li>
+      <li>Check your network from inside with Soor, and look up your own home address on Shodan, only yours, to see what it has recorded.</li>
     </ul>
     <p class="muted">Soor never contacts these engines or sends them anything. It sees from inside your network what they might see from outside.</p>
 

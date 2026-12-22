@@ -621,6 +621,11 @@
       "</div>";
   }
 
+  /* one line for each sentence */
+  function lines(list, cls) {
+    return list.map(function (x) { return "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + x + "</p>"; }).join("");
+  }
+
   /* split a report paragraph into sentences, in either language */
   function splitSentences(text) {
     /* a plain loop rather than a regex lookbehind, which older iPhones cannot
@@ -662,7 +667,7 @@
     var fixes = (d.fixes || []).filter(function (id) { return FIXES[id] && FIXES[id].applies(d); });
 
     html += '<div class="insp-head">' +
-      '<div class="insp-name"><b>' + L(d.name) + '</b><span class="insp-ip">' + d.ip + "</span></div>" +
+      '<div class="insp-name"><b>' + L(d.name) + '</b> <span class="insp-ip">' + d.ip + "</span></div>" +
       (autoPicked === n.id && fixes.length ? '<span class="insp-tag">' + T("ابدأ من هنا", "Start here") + "</span>" : "") +
       "</div>";
 
@@ -684,8 +689,8 @@
         '<div class="insp-ft"><span class="insp-sev">' + plain(r.severity) + "</span><span>" + plain(r.title) + "</span></div>" +
         (lead ? '<p class="insp-detail">' + lead + "</p>" : "") +
         ((parts.length || r.fix) ? '<details class="insp-more"><summary>' + T("التفاصيل وخطوات الحل", "Details and how to fix it") + "</summary>" +
-          (parts.length ? '<p class="insp-detail">' + parts.join(" ") + "</p>" : "") +
-          (r.fix ? '<div class="insp-fix"><b>' + T("الحل", "The fix") + "</b><span>" + plain(r.fix) + "</span></div>" : "") +
+          lines(parts, "insp-detail") +
+          (r.fix ? '<div class="insp-fix"><b>' + T("الحل", "The fix") + "</b>" + lines(splitSentences(plain(r.fix)), "") + "</div>" : "") +
           "</details>" : "") +
         "</div>";
     });
