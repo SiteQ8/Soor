@@ -1,85 +1,71 @@
-# سُور · Soor
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Soor">
+  </picture>
+</p>
+<!-- /logo -->
 
-<div dir="rtl">
+# Soor
 
-**سُور** تطبيق يفحص شبكة بيتك كما يفحصها المختبِر، فيجد كل جهاز متصل بها ويقرأ ما يفتحه من منافذ، ويميّز المكشوف منها إلى الإنترنت من الآمن داخل الشبكة، ثم يرتّب ما وجده بحسب الخطورة مع خطوة إصلاح لكل اكتشاف، ومن ذلك التحذير من الكاميرات المكشوفة، ويعمل داخل الهاتف بلا حساب ولا خادم ولا جمع بيانات.
+Soor is the Arabic word for a town wall. The app scans a home network the way a tester would. It finds the devices on the network, reads the ports each one leaves open, tells what is exposed to the internet from what is safe inside, and ranks what it found by severity with a fix for each finding, in Arabic and English. It runs inside the phone, with no account and no server, and it collects no data.
 
-الموقع: https://soor.3li.info
+- Site, with a scan of a made up home to try: [soor.3li.info](https://soor.3li.info)
+- iPhone: [on the App Store](https://apps.apple.com/kw/app/id6815804211)
+- Android: in closed testing on Google Play, [how to join](https://soor.3li.info/#get)
 
-على App Store: https://apps.apple.com/kw/app/id6815804211
+<p>
+  <img src="docs/assets/screens/results-en.webp" width="280" alt="The result of a scan: a breach in the wall, and the findings ranked by severity">
+  <img src="docs/assets/screens/detail-en.webp" width="280" alt="One finding: a camera exposed to the internet with a factory password, what it means and how to fix it">
+</p>
 
-## ماذا يفعل
+## What it finds
 
-سُور يرسم شبكتك ثم يقيّم ما يجده، ويحوّل كل اكتشاف إلى جملة يفهمها غير المختص مع خطوة إصلاح واضحة بالعربية والإنجليزية، فيكشف الكاميرات المكشوفة للإنترنت، والمنافذ الخطرة مثل منفذ تصحيح الأخطاء في صناديق أندرويد والتحكم عن بُعد المكشوف ومشاركة الملفات المفتوحة، وإعدادات الراوتر مثل خاصية UPnP التي تفتح منافذ إلى الإنترنت دون علمك، والأجهزة التي تظهر على الشبكة لأول مرة.
-
-## الكاميرات وكلمة مرور المصنع
-
-الكاميرا تظهر في محركات الفحص العامة لسببين مترابطين، أولهما أن الراوتر مرّر منفذها إلى الإنترنت، وثانيهما أنها ما زالت على كلمة مرور المصنع، لذا يعالج سُور السببين معًا من داخل الشبكة قبل أن يجدها الماسح الخارجي.
-
-سُور لا يجرّب كلمة مرور على أي كاميرا لأن هذا يجعله أداة هجوم، بل يكشف الضعف بثلاث طرق دفاعية، فيقرأ جدول UPnP في الراوتر ليعرف إن كان منفذ الكاميرا مفتوحًا إلى الإنترنت، ويتعرّف على طراز الكاميرا فيقول لك إن هذا الطراز يُشحن ببيانات دخول معروفة للعامة، ويقرأ صفحة دخولها إن أعلنت أنها بلا كلمة مرور أو قبلت البث دون مصادقة.
-
-## لا يجمع بياناتك
-
-سُور يعمل داخل الهاتف بالكامل، إذ تُشحن معرفته كلها فيه فلا يحتاج خادمًا، ولا يتصل إلا بعناوين داخل شبكة البيت، لأن في شيفرته قاعدة ترفض أي عنوان خارجها قبل الاتصال به، وتُختبر آليًا مع كل بناء، ويمكن لأي أحد أن يتحقق منها في هذه الشيفرة المفتوحة.
-
-## البنية
-
-المشروع مصدر واحد يجمع المحرك والتطبيقين، فالمحرك ملف واحد بلا اعتماديات في `docs/engine`، ينقل إلى Swift وKotlin ويُختبر بمجموعة متجهات مشتركة في `tests` يجب أن تعطي الحكم نفسه في المحركات الثلاثة، أما قاعدة المعرفة فملفات JSON في `docs/data`، تحمل المنافذ والخدمات وبصمات الكاميرات وأدلة الإصلاح بالعربية والإنجليزية.
-
-</div>
-
-## What it is
-
-**Soor** scans your home network the way a tester would. It finds every device on your network and reads the ports each one leaves open, tells what is exposed to the internet from what is safe inside, then ranks what it found by severity with a clear fix for each, cameras among them. It runs inside the phone, with no account, no server, and no data collection.
-
-Site: https://soor.3li.info
-
-On the App Store: https://apps.apple.com/kw/app/id6815804211
+- **Exposed cameras.** A camera still on its factory password whose port the router forwards to the internet, which is the case that shows up on public scanning engines.
+- **Risky ports.** Remote control, the debug port on Android boxes, file shares with no password, Telnet.
+- **Router settings.** UPnP, which opens ports to the internet without the owner knowing, and an admin panel with no encryption.
+- **New devices.** A device seen on the network for the first time.
 
 ## Cameras and the factory password
 
-A camera appears on public scanning engines for two linked reasons: the router forwarded its port to the internet, and it is still on its factory password. Soor addresses both from inside the network before an outside scanner finds it.
+A camera appears on public scanning engines for two linked reasons: the router forwarded its port to the internet, and it is still on its factory password. Soor finds both from inside the network.
 
-Soor never tries a password on any camera, because that would make it an attack tool. Instead it detects the weakness three defensive ways: it reads the router's UPnP table to see whether the camera's port is open to the internet, it identifies the camera model and tells you that model ships with publicly known login details, and it reads the login page when it announces it has no password set or serves the stream without authentication. The factory-credential list is here to raise awareness that they must be changed, not to be used.
+It never tries a password on any camera, because that would make it an attack tool. It reads the router's UPnP table to see whether the camera's port is open to the internet, it identifies the camera model and warns that it ships with publicly known login details, and it reads the login page when the camera announces that it has no password or serves the stream without authentication. The list of factory credentials is there to warn owners to change them, not to be used.
 
 ## Privacy
 
-Soor runs entirely on the device. All its knowledge is shipped inside it, so it needs no server, and it only ever connects to addresses inside the home network: a rule in its code refuses any other address before connecting, and that rule is tested on every build. Anyone can verify it in this open source.
+Soor runs entirely on the device and carries its knowledge with it. It only connects to addresses inside the home network: a rule in its code refuses any other address before connecting, and the rule is tested on every build.
 
-## Structure
+On Android the app holds the `INTERNET` permission, because the system requires it for any network connection, even to a device in the same room. What keeps it inside the home is `LocalOnly`: every connection passes it before it is made, it refuses anything but private addresses, and it never resolves a hostname. `LocalOnlyTest` fails the build if a connection in the scanner skips it, and CI fails if the app asks for a permission beyond the two it needs.
 
-One repository holds the engine and both apps. The engine is a single dependency-free file in `docs/engine`, ported to Swift and Kotlin and checked against a shared set of test vectors in `tests` that must produce the same verdict across all three engines. The knowledge base is JSON in `docs/data`, carrying ports and services, camera fingerprints, and remediation guidance in Arabic and English.
+## How it is built
+
+One repository holds the engine and both apps. The engine is a single file without dependencies in `docs/engine`, ported to Swift and Kotlin. All three are run against the same cases in `tests/vectors.json` and must reach the same verdict. The knowledge base is JSON in `docs/data`: ports and services, camera fingerprints, and the fix for each, in both languages.
 
 ```
-docs/engine/   soor.js (analysis), report.js (bilingual wording)
-docs/data/     services.json, cameras.json
-docs/          the site served at soor.3li.info
-tests/         shared vectors and the Node runner
-ios/Soor/      the iOS app (SwiftUI, real on-device scan)
-ios/SoorEngine/  the engine as a SwiftPM package, tested against the shared vectors
-android/       the Android app (Kotlin, real on-device scan, home-network addresses only)
-tools/         check-sync.sh, the guard that keeps every engine copy identical
+docs/engine/     soor.js (analysis), report.js (wording in Arabic and English)
+docs/data/       services.json, cameras.json
+docs/            the site served at soor.3li.info
+tests/           the shared cases and the Node runner
+ios/Soor/        the iPhone app (SwiftUI)
+ios/SoorEngine/  the engine as a Swift package, tested on the shared cases
+android/         the Android app (Kotlin)
+tools/           check-sync.sh, which fails when a copy of the engine or its data differs
 ```
 
-The iOS app scans for real. It finds the phone's subnet, sweeps it for live
-hosts, probes common service ports and reads the banners they volunteer, and
-reads the router's UPnP port-forward table to tell an internet-exposed device
-from a safe local one. It tries no passwords and exploits nothing. The Swift
-engine is the JS engine ported line for line, and CI runs both against the same
-`tests/vectors.json`, so a finding is identical on every platform.
+Both apps scan for real: they find the phone's subnet, look for live hosts, check common service ports, read the banners the services volunteer, and read the router's table of forwarded ports.
 
-The Android app does the same work in Kotlin. Android requires the INTERNET
-permission for any network connection, even to a device in the same room, so
-the app holds it. What keeps Soor inside the home is `LocalOnly`: every
-connection passes it before it is made, and it refuses anything but private
-home-network addresses and never resolves a hostname. `LocalOnlyTest` proves the
-rule and fails the build if any connection in the scanner skips it, and CI fails
-if the app ever asks for a permission beyond the two it needs.
+## Tests
+
+```sh
+npm test                  # the engine on the shared cases, and the knowledge base
+bash tools/check-sync.sh  # every copy of the engine and its data is the same
+```
 
 ## Android release
 
-A release bundle is signed with the upload key, which never enters the
-repository. The build reads it from the environment:
+A release bundle is signed with the upload key, which never enters the repository. The build reads it from the environment:
 
 ```sh
 export SOOR_KEYSTORE=/path/to/soor-upload.keystore
@@ -88,20 +74,68 @@ export SOOR_KEYSTORE_PASSWORD=...
 cd android && ./gradlew :app:bundleRelease
 ```
 
-The first upload of a new app to Google Play has to be done by hand in the
-Play Console, because the package name only exists once a first build is
-uploaded. Store texts and graphics are in `play/`.
+The first upload of a new app to Google Play is done by hand in the Play Console, because the package name only exists once a first build is uploaded. Store texts and graphics are in `play/`.
 
-## Tests
+## Limits
 
-```
-npm test
-```
+Soor is a defensive tool for your own network, or one you are responsible for. It scans only the network the phone is on, stays inside its private addresses, tries no passwords and exploits nothing. A clean result means that it found nothing, not that the network has no weakness.
 
-## Scope
+<div dir="rtl">
 
-Soor is a defensive tool. It scans only the network the phone is on, does not go beyond its private addresses, tries no passwords, and exploits nothing. It knocks on doors and reads what devices announce about themselves.
+## سور بالعربية
 
-## License
+سور تطبيق يفحص شبكة بيتك كما يفحصها مختبر الاختراق، فيجد كل جهاز متصل بها ويقرأ منافذه المفتوحة، ويفرق بين ما هو مكشوف للإنترنت وما هو آمن داخل البيت، ثم يرتب ما وجده بحسب خطورته ومع كل ملاحظة طريقة إصلاحها، ويعمل داخل الهاتف بلا حساب ولا خادم ولا يجمع أي بيانات.
 
-MIT © Ali AlEnezi
+لا يجرب سور كلمة مرور على أي كاميرا لأن ذلك يجعله أداة هجوم، بل يقرأ جدول UPnP في الراوتر ليعرف هل منفذها مفتوح للإنترنت، ويعرف طرازها فينبه إلى أنه يباع ببيانات دخول معروفة للعامة، ويقرأ صفحة دخولها إن أعلنت أنها بلا كلمة مرور.
+
+ولا يتصل إلا بعناوين داخل شبكة البيت، لأن في شيفرته قاعدة ترفض أي عنوان خارجها قبل الاتصال به، وتختبر هذه القاعدة آليا مع كل بناء.
+
+</div>
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+Soor is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Whenever a camera make or a port is added to the knowledge base of the app, the examples on home networks in the book are checked against it. It adds:
+
+- A home of seven devices, and how one forwarded port on the router puts its door camera on the internet (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- The services a home scan looks for, such as Telnet and UPnP, with what each one means and how to turn it off (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- Camera makes sold with known login details, and how a scan recognises them without trying a password (chapter 15, Telecommunications and Digital Infrastructure)
+- An exercise for a family: scan the home network and fix what turns up, with every finding in plain words (chapter 21, People, Culture and Workforce)
+
+The [About page](https://soor.3li.info/about/en/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+تطبيق يفحص شبكة البيت، فيجد أجهزتها ويقرأ منافذها المفتوحة ويبين ما هو مكشوف منها للإنترنت، ومع كل ملاحظة طريقة إصلاحها بالعربية والإنجليزية.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+كلما أضيف إلى قاعدة معرفة التطبيق طراز كاميرا أو منفذ جديد روجعت عليه أمثلة الكتاب عن شبكة البيت.
+
+- مثال بيت فيه سبعة أجهزة، يبين كيف تصل كاميرا المدخل إلى الإنترنت من منفذ ممرر في الراوتر (الفصل 7، أمن الشبكات)
+- الخدمات التي يبحث عنها الفحص مثل Telnet وUPnP، وما يعنيه بقاء كل منها يعمل وكيف يوقف (الفصل 7، أمن الشبكات)
+- طرز الكاميرات التي تباع ببيانات دخول معروفة، وكيف يعرفها الفحص دون أن يجرب كلمة مرور (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
+- تمرين للأسرة تفحص فيه شبكة بيتها وتصلح ما يظهر، وكل ملاحظة فيه بكلام يفهمه غير المختص (الفصل 17، العنصر البشري والتوعية الأمنية)
+
+في [صفحة عن الأداة](https://soor.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
