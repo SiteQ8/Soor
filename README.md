@@ -11,7 +11,7 @@
 
 Soor is the Arabic word for a town wall. The app scans a home network the way a tester would. It finds the devices on the network, reads the ports each one leaves open, tells what is exposed to the internet from what is safe inside, and ranks what it found by severity with a fix for each finding, in Arabic and English. It runs inside the phone, with no account and no server, and it collects no data.
 
-- Site, with a scan of a made up home to try: [soor.3li.info](https://soor.3li.info)
+- Site, with a scan of a made-up home to try: [soor.3li.info](https://soor.3li.info)
 - iPhone: [on the App Store](https://apps.apple.com/kw/app/id6815804211)
 - Android: in closed testing on Google Play, [how to join](https://soor.3li.info/#get)
 
@@ -37,7 +37,7 @@ It never tries a password on any camera, because that would make it an attack to
 
 Soor runs entirely on the device and carries its knowledge with it. It only connects to addresses inside the home network: a rule in its code refuses any other address before connecting, and the rule is tested on every build.
 
-On Android the app holds the `INTERNET` permission, because the system requires it for any network connection, even to a device in the same room. What keeps it inside the home is `LocalOnly`: every connection passes it before it is made, it refuses anything but private addresses, and it never resolves a hostname. `LocalOnlyTest` fails the build if a connection in the scanner skips it, and CI fails if the app asks for a permission beyond the two it needs.
+On Android the app holds the `INTERNET` permission, because the system requires it for any network connection, even to a device in the same room. What keeps it inside the home is `LocalOnly`: every connection passes through it before it is made, it refuses anything but private addresses, and it never resolves a hostname. `LocalOnlyTest` fails the build if a connection in the scanner skips it, and CI fails if the app asks for a permission beyond the two it needs.
 
 ## How it is built
 
@@ -84,7 +84,7 @@ Soor is a defensive tool for your own network, or one you are responsible for. I
 
 ## سور بالعربية
 
-سور تطبيق يفحص شبكة بيتك كما يفحصها مختبر الاختراق، فيجد كل جهاز متصل بها ويقرأ منافذه المفتوحة، ويفرق بين ما هو مكشوف للإنترنت وما هو آمن داخل البيت، ثم يرتب ما وجده بحسب خطورته ومع كل ملاحظة طريقة إصلاحها، ويعمل داخل الهاتف بلا حساب ولا خادم ولا يجمع أي بيانات.
+سور تطبيق يفحص شبكة بيتك كما يفحصها المختص باختبار الاختراق، فيجد كل جهاز متصل بها ويقرأ منافذه المفتوحة، ويفرق بين ما هو مكشوف للإنترنت وما هو آمن داخل البيت، ثم يرتب ما وجده بحسب خطورته ومع كل ملاحظة طريقة إصلاحها، ويعمل داخل الهاتف بلا حساب ولا خادم ولا يجمع أي بيانات.
 
 لا يجرب سور كلمة مرور على أي كاميرا لأن ذلك يجعله أداة هجوم، بل يقرأ جدول UPnP في الراوتر ليعرف هل منفذها مفتوح للإنترنت، ويعرف طرازها فينبه إلى أنه يباع ببيانات دخول معروفة للعامة، ويقرأ صفحة دخولها إن أعلنت أنها بلا كلمة مرور.
 
