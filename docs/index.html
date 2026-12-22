@@ -1,171 +1,180 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-title-en="Soor | Home network security scanner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سُور | فاحص أمان شبكة البيت</title>
-<meta name="description" content="سُور تطبيق يفحص شبكة بيتك فيجد كل جهاز متصل بها ويكشف ما هو مكشوف منها إلى الإنترنت، ومن ذلك الكاميرات، ويعمل على الجهاز دون جمع بيانات.">
+<title>سور | فاحص أمان شبكة البيت</title>
+<meta name="description" content="سور تطبيق يفحص شبكة بيتك، فيجد كل جهاز متصل بها ويبين ما هو مكشوف منها للإنترنت، ومن ذلك الكاميرات، ويعمل داخل الهاتف ولا يجمع أي بيانات.">
 <meta name="author" content="Ali AlEnezi">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#05060E" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#EEF2FB" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1126" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://soor.3li.info/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soor">
-<meta property="og:title" content="سُور | Soor">
-<meta property="og:description" content="A home network scanner that finds exposed devices and factory-password cameras before public scanning engines do. Runs on the device, collects nothing.">
+<meta property="og:title" content="سور | Soor">
+<meta property="og:description" content="A home network scanner that finds exposed devices and cameras left on their factory password. It runs on the phone and collects nothing.">
 <meta property="og:url" content="https://soor.3li.info/">
-<meta property="og:image" content="https://soor.3li.info/assets/logo-1024.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://soor.3li.info/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
+<a class="skip" href="#main"><span class="ar">إلى المحتوى</span><span class="en">Skip to the content</span></a>
 
 <header class="bar">
-  <span class="brand">
-    <img src="assets/logo.svg" alt="" width="30" height="30">
-    <b>سُور</b>
-  </span>
-  <span class="spacer"></span>
-  <nav>
-    <a href="#lab"><span class="ar">جرّبه</span><span class="en">Try it</span></a>
+  <a class="brand" href="./">
+    <img src="favicon.svg" alt="" width="32" height="32">
+    <b class="ar">سور</b><b class="en">Soor</b>
+  </a>
+  <nav aria-label="Sections | أقسام الصفحة">
+    <a href="#lab"><span class="ar">جربه</span><span class="en">Try it</span></a>
     <a href="#engines"><span class="ar">محركات الفحص</span><span class="en">Scanners</span></a>
-    <a href="#how"><span class="ar">كيف يعمل</span><span class="en">How</span></a>
+    <a href="#how"><span class="ar">كيف يعمل</span><span class="en">How it works</span></a>
     <a href="#camera"><span class="ar">الكاميرات</span><span class="en">Cameras</span></a>
-    <a href="#get"><span class="ar">احصل عليه</span><span class="en">Get it</span></a>
+    <a href="#get"><span class="ar">التنزيل</span><span class="en">Download</span></a>
     <a href="#privacy"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
   </nav>
+  <button type="button" class="tourbtn sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
   <button class="langtoggle" id="lang" type="button">English</button>
 </header>
 
+<main id="main">
+
 <section class="hero">
-  <main style="margin-block:0">
-    <img class="logo-lg" src="assets/logo.svg" alt="Soor">
-    <span class="tag">SiteQ8 · open source</span>
-    <div class="ar">
-      <h1>سُور يفحص شبكة بيتك كما يفحصها مختبِر الاختراق</h1>
-      <p class="lede">يجد كل جهاز متصل بشبكتك ويقرأ ما يفتحه من منافذ، ويميّز المكشوف منها إلى الإنترنت من الآمن داخل الشبكة، ثم يرتّب ما وجده بحسب الخطورة مع خطوة إصلاح واضحة لكل اكتشاف، وهو يعمل داخل هاتفك، بلا حساب ولا خادم ولا جمع بيانات.</p>
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="ar">
+        <h1>سور يفحص شبكة بيتك كما يفحصها مختبر الاختراق</h1>
+        <p class="lede">يجد كل جهاز متصل بشبكتك ويقرأ منافذه المفتوحة، ويفرق بين ما هو مكشوف للإنترنت وما هو آمن داخل البيت، ثم يرتب ما وجده بحسب خطورته ومع كل ملاحظة طريقة إصلاحها.</p>
+        <p>يعمل داخل هاتفك بلا حساب ولا خادم، ولا يجمع أي بيانات.</p>
+      </div>
+      <div class="en">
+        <h1>Soor scans your home network the way a penetration tester would</h1>
+        <p class="lede">It finds every device on your network and reads its open ports, tells what is exposed to the internet from what is safe inside the home, then ranks what it found by severity, each with its fix.</p>
+        <p>It runs inside your phone with no account and no server, and it collects no data.</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#lab"><span class="ar">جرب الفحص</span><span class="en">Try the scan</span></a>
+        <a class="store" href="https://apps.apple.com/kw/app/id6815804211"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+      </div>
     </div>
-    <div class="en">
-      <h1>Soor scans your home network the way a penetration tester would</h1>
-      <p class="lede">It finds every device on your network and reads the ports each one leaves open, tells what is exposed to the internet from what is safe inside, then ranks what it found by severity with a clear fix for each. It runs inside your phone, with no account, no server, and no data collection.</p>
+    <div class="phone">
+      <img class="ar" src="assets/screens/results-ar.webp" width="660" height="1434" loading="lazy" alt="نتيجة فحص في تطبيق سور، فيها ثغرة في السور وكاميرا مكشوفة للإنترنت بكلمة مرور المصنع">
+      <img class="en" src="assets/screens/results-en.webp" width="660" height="1434" loading="lazy" alt="The result of a scan in the Soor app: a breach in the wall and a camera exposed to the internet with a factory password">
     </div>
-    <div class="cta">
-      <a class="btn primary" href="#lab"><span class="ar">جرّب الفحص</span><span class="en">Try the scan</span></a>
-      <a class="btn" href="https://github.com/SiteQ8/Soor"><span class="ar">الشيفرة المصدرية</span><span class="en">Source code</span></a>
-    </div>
-    <a class="store" href="https://apps.apple.com/kw/app/id6815804211"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
-  </main>
+  </div>
 </section>
 
-<main>
-
 <section id="what">
-  <div class="ar"><h2>ماذا يكشف</h2></div>
-  <div class="en"><h2>What it finds</h2></div>
-  <div class="grid">
-    <div class="card">
-      <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span class="ar">الكاميرات المكشوفة</span><span class="en">Exposed cameras</span></h3>
-      <p class="ar">كاميرا على كلمة مرور المصنع ومنفذها مرّره الراوتر إلى الإنترنت، وهي الحالة التي تظهر في محركات الفحص العامة.</p>
-      <p class="en">A camera on its factory password with its port forwarded to the internet by the router, the case that shows up on public scanning engines.</p>
-    </div>
-    <div class="card">
-      <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg><span class="ar">المنافذ الخطرة</span><span class="en">Risky ports</span></h3>
-      <p class="ar">تحكم عن بُعد مكشوف، منفذ تصحيح أخطاء في صناديق أندرويد، مشاركة ملفات مفتوحة، لوحة إدارة بلا تشفير.</p>
-      <p class="en">Exposed remote control, a debug port on Android boxes, open file shares, an admin panel with no encryption.</p>
-    </div>
-    <div class="card">
-      <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg><span class="ar">إعدادات الراوتر</span><span class="en">Router settings</span></h3>
-      <p class="ar">خاصية UPnP التي تفتح منافذ إلى الإنترنت دون علمك، ولوحة إدارة بلا تشفير.</p>
-      <p class="en">The UPnP feature that opens ports to the internet without your knowledge, and an admin panel with no encryption.</p>
-    </div>
-    <div class="card">
-      <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/></svg><span class="ar">الأجهزة الجديدة</span><span class="en">New devices</span></h3>
-      <p class="ar">جهاز ظهر على شبكتك لأول مرة، لتتأكد أنك تعرفه.</p>
-      <p class="en">A device seen on your network for the first time, so you can be sure you recognise it.</p>
-    </div>
+  <div class="wrap">
+    <h2 class="ar">ماذا يكشف</h2>
+    <h2 class="en">What it finds</h2>
+    <dl class="finds">
+      <div>
+        <dt><span class="ar">الكاميرات المكشوفة</span><span class="en">Exposed cameras</span></dt>
+        <dd class="ar">كاميرا ما زالت على كلمة مرور المصنع ومرر الراوتر منفذها إلى الإنترنت، وهي الحالة التي تظهر في محركات الفحص العامة.</dd>
+        <dd class="en">A camera still on its factory password whose port the router forwards to the internet. This is the case that shows up on public scanning engines.</dd>
+      </div>
+      <div>
+        <dt><span class="ar">المنافذ الخطرة</span><span class="en">Risky ports</span></dt>
+        <dd class="ar">تحكم عن بعد مكشوف، ومنفذ تصحيح الأخطاء في صناديق أندرويد، ومشاركة ملفات بلا كلمة مرور.</dd>
+        <dd class="en">Exposed remote control, the debug port on Android boxes, and file shares with no password.</dd>
+      </div>
+      <div>
+        <dt><span class="ar">إعدادات الراوتر</span><span class="en">Router settings</span></dt>
+        <dd class="ar">خاصية UPnP التي تفتح منافذ إلى الإنترنت دون علمك، ولوحة إدارة تنقل كلمة المرور بلا تشفير.</dd>
+        <dd class="en">UPnP, which opens ports to the internet without your knowledge, and an admin panel that sends its password unencrypted.</dd>
+      </div>
+      <div>
+        <dt><span class="ar">الأجهزة الجديدة</span><span class="en">New devices</span></dt>
+        <dd class="ar">جهاز يظهر على شبكتك لأول مرة، فتتأكد أنك تعرفه.</dd>
+        <dd class="en">A device seen on your network for the first time, so that you can check you know it.</dd>
+      </div>
+    </dl>
   </div>
 </section>
 
 <section id="lab">
-  <div class="ar">
-    <h2>افحص بيتًا، ثم أصلحه</h2>
-    <p class="muted">اختر بيتًا وشاهد سُور يكتشف أجهزته ويفحص منافذها ويقرأ جدول الراوتر، ثم اضغط أي جهاز لترى منافذه ومدى خطورتها، وطبّق الحل فيعيد المحرك حكمه وترى السور يُرمَّم أمامك، علمًا أن البيت هنا افتراضي لأن صفحة الويب لا تفحص شبكتك، لكنّ كل حكم تراه يُصدره محرك سُور الحقيقي نفسه.</p>
-  </div>
-  <div class="en">
-    <h2>Scan a home, then fix it</h2>
-    <p class="muted">Pick a home and watch Soor find its devices, check their ports and read the router's table. Then tap any device to see its ports and how serious they are, apply the fix, and watch the engine judge again as the wall is repaired in front of you. The home is hypothetical, because a web page cannot scan your network, but every verdict you see is computed by the real Soor engine.</p>
-  </div>
+  <div class="wrap">
+    <div class="ar">
+      <h2>افحص بيتا ثم أصلحه</h2>
+      <p>اختر بيتا وشاهد سور يجد أجهزته ويفحص منافذها ويقرأ جدول الراوتر، ثم اضغط على أي جهاز لترى حكمه عليه وطبق الحل، فيعيد المحرك حكمه ويلتئم السور أمامك.</p>
+      <p class="muted">البيت هنا افتراضي لأن صفحة الويب لا تستطيع أن تفحص شبكتك، أما الأحكام فيصدرها محرك سور نفسه.</p>
+    </div>
+    <div class="en">
+      <h2>Scan a home, then fix it</h2>
+      <p>Pick a home and watch Soor find its devices, check their ports and read the router's table. Then tap any device to see the verdict on it and apply the fix: the engine judges again and the wall closes in front of you.</p>
+      <p class="muted">The home here is made up, because a web page cannot scan your network. The verdicts come from Soor's own engine.</p>
+    </div>
 
-  <div id="soorlab" class="lab" data-phase="idle">
-    <div class="lab-bar">
-      <div class="lab-homes" role="tablist" data-homes></div>
-      <div class="lab-tools">
-        <button type="button" class="lab-reset" data-reset hidden></button>
-        <button type="button" class="lab-rescan" data-rescan disabled></button>
+    <div id="soorlab" class="lab" data-phase="idle">
+      <div class="lab-bar">
+        <div class="lab-homes" role="tablist" aria-label="Homes | البيوت" data-homes></div>
+        <div class="lab-tools">
+          <button type="button" class="lab-reset" data-reset hidden></button>
+          <button type="button" class="lab-rescan" data-rescan disabled></button>
+        </div>
       </div>
-    </div>
-    <div class="lab-body">
-      <div class="lab-stage">
-        <canvas aria-hidden="true"></canvas>
-        <div class="lab-log" data-log aria-live="polite"></div>
+      <div class="lab-body">
+        <div class="lab-stage">
+          <canvas aria-hidden="true"></canvas>
+          <div class="lab-log" data-log aria-live="polite"></div>
+        </div>
+        <aside class="lab-panel" aria-live="polite">
+          <div class="lab-status" data-status></div>
+          <div class="lab-pills" data-pills></div>
+          <div class="lab-inspector" data-inspector></div>
+        </aside>
       </div>
-      <aside class="lab-panel" aria-live="polite">
-        <div class="lab-status" data-status></div>
-        <div class="lab-pills" data-pills></div>
-        <div class="lab-inspector" data-inspector></div>
-      </aside>
+      <div class="lab-devices" data-devices></div>
     </div>
-    <div class="lab-devices" data-devices></div>
   </div>
 </section>
 
-<section id="engines" class="engines">
-  <div class="ar">
+<section id="engines">
+  <div class="wrap ar">
     <h2>شودان وأمثاله</h2>
-    <p class="lede">شودان محرك بحث أطلقه جون ماذرلي عام 2009، لكنه لا يفهرس صفحات المواقع كما يفعل جوجل، بل يفهرس الأجهزة المتصلة بالإنترنت نفسها، كالراوترات والكاميرات والخوادم وأجهزة التخزين وأنظمة التحكم الصناعية، فيسجّل ما يعلنه كل جهاز عن نفسه ويتيحه لكل من يبحث.</p>
+    <p class="lede">شودان محرك بحث أطلقه جون ماذرلي عام 2009، لكنه لا يفهرس صفحات المواقع كما يفعل جوجل، بل يفهرس الأجهزة المتصلة بالإنترنت، كالراوترات والكاميرات والخوادم وأجهزة التخزين وأنظمة التحكم الصناعية، فيسجل ما يعلنه كل جهاز عن نفسه ويتيحه لمن يبحث.</p>
 
-    <h3 class="eng-h">كيف يعمل</h3>
+    <h3>كيف يجدها</h3>
     <ol class="pipeline">
-      <li><b>يختار عنوانًا ومنفذًا</b><span>تعمل ماسحاته على مدار الساعة من مواقع كثيرة حول العالم، فيختار كل منها عنوانًا عشوائيًا على الإنترنت ومنفذًا عشوائيًا.</span></li>
-      <li><b>يتصل بالجهاز</b><span>يحاول الاتصال بذلك المنفذ، فإن أجاب جهاز عرف أن فيه خدمة مفتوحة للإنترنت.</span></li>
-      <li><b>يسجّل ما يعلنه</b><span>يحفظ الرسالة التي تعرّف بها الخدمة نفسها، وفيها غالبًا اسم الجهاز وطرازه ونسخة برنامجه.</span></li>
-      <li><b>يتيحه للبحث</b><span>يضيف ما سجّله إلى فهرس يبحث فيه أي أحد بحسب الدولة أو نوع الجهاز أو المنفذ، ثم يعيد الكرّة حتى يمرّ على الإنترنت كله مرة في الأسبوع على الأقل.</span></li>
+      <li><b>يختار عنوانا ومنفذا</b><span>تعمل ماسحاته ليلا ونهارا من مواقع كثيرة حول العالم، ويختار كل منها عنوانا عشوائيا على الإنترنت ومنفذا عشوائيا.</span></li>
+      <li><b>يتصل بالجهاز</b><span>يحاول الاتصال بذلك المنفذ، فإذا أجابه جهاز عرف أن فيه خدمة مكشوفة للإنترنت.</span></li>
+      <li><b>يسجل ما يعلنه</b><span>يحفظ الرسالة التي تقدم بها الخدمة نفسها، وفيها غالبا اسم الجهاز وطرازه وإصدار برنامجه.</span></li>
+      <li><b>يتيحه للبحث</b><span>يضيف ما سجله إلى فهرس يبحث فيه من شاء بحسب الدولة أو نوع الجهاز أو المنفذ، ثم يعيد الدورة فيمر على الإنترنت كله مرة في الأسبوع على الأقل.</span></li>
     </ol>
 
-    <h3 class="eng-h">حقائق بالأرقام</h3>
-    <div class="facts">
-      <div class="fact"><b>5 دقائق</b><p>تكفي لتصل أغلب الماسحات المعروفة إلى أي جهاز جديد يتصل بالإنترنت، بحسب قياس أجرته GreyNoise عام 2024.</p><a href="https://www.greynoise.io/blog/checking-it-twice-profiling-benign-internet-scanners----2024-edition" rel="noopener">المصدر</a></div>
-      <div class="fact"><b>45 دقيقة</b><p>يحتاجها حاسوب واحد ليفحص عناوين الإنترنت كلها على منفذ واحد، وتنزل إلى نحو خمس دقائق باتصال أسرع، كما أثبت باحثو جامعة ميشيغان عام 2013.</p><a href="https://zmap.io/paper.pdf" rel="noopener">المصدر</a></div>
-      <div class="fact"><b>كل أسبوع</b><p>يمرّ شودان على الإنترنت كله مرة على الأقل، بينما تعمل ماسحاته دون توقف.</p><a href="https://help.shodan.io/mastery/data_timeline" rel="noopener">المصدر</a></div>
-      <div class="fact"><b>24 ساعة</b><p>تكفي لتظهر التغييرات في نتائج شودان وCensys بعد رصدها، بحسب دراسة علمية نُشرت عام 2021.</p><a href="https://www.ndss-symposium.org/wp-content/uploads/madweb2021_23009_paper.pdf" rel="noopener">المصدر</a></div>
-      <div class="fact"><b>62</b><p>زوجًا فقط من أسماء المستخدمين وكلمات المرور الافتراضية كانت كل ما احتاجه ميراي عام 2016 ليسيطر على مئات الآلاف من الكاميرات والراوترات.</p><a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets" rel="noopener">المصدر</a></div>
-      <div class="fact"><b>73,000</b><p>كاميرا في 152 دولة بثّها موقع واحد عام 2014 لأن أصحابها لم يغيّروا كلمة مرور المصنع، وبقي أكثر من ألفين منها متاحًا حتى عام 2025.</p><a href="https://en.wikipedia.org/wiki/Insecam" rel="noopener">المصدر</a></div>
-    </div>
+    <h3>ما تقوله القياسات</h3>
+    <dl class="facts">
+      <div><dt>5 دقائق</dt><dd>تكفي أغلب الماسحات المعروفة لتصل إلى جهاز جديد يتصل بالإنترنت، بحسب قياس أجرته GreyNoise عام 2024.</dd><dd class="src"><a href="https://www.greynoise.io/blog/checking-it-twice-profiling-benign-internet-scanners----2024-edition" rel="noopener">المصدر</a></dd></div>
+      <div><dt>45 دقيقة</dt><dd>يحتاج إليها حاسوب واحد ليفحص عناوين الإنترنت كلها على منفذ واحد، وتنزل إلى نحو خمس دقائق باتصال أسرع، كما أثبت باحثو جامعة ميشيغان عام 2013.</dd><dd class="src"><a href="https://zmap.io/paper.pdf" rel="noopener">المصدر</a></dd></div>
+      <div><dt>كل أسبوع</dt><dd>يمر شودان على الإنترنت كله مرة على الأقل، وماسحاته لا تتوقف.</dd><dd class="src"><a href="https://help.shodan.io/mastery/data_timeline" rel="noopener">المصدر</a></dd></div>
+      <div><dt>24 ساعة</dt><dd>تكفي لتظهر التغييرات في نتائج شودان وCensys بعد رصدها، بحسب دراسة علمية نشرت عام 2021.</dd><dd class="src"><a href="https://www.ndss-symposium.org/wp-content/uploads/madweb2021_23009_paper.pdf" rel="noopener">المصدر</a></dd></div>
+      <div><dt>62 زوجا</dt><dd>من أسماء المستخدمين وكلمات المرور الافتراضية، وهي كل ما احتاج إليه برنامج ميراي عام 2016 ليسيطر على مئات الآلاف من الكاميرات والراوترات.</dd><dd class="src"><a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets" rel="noopener">المصدر</a></dd></div>
+      <div><dt>73,000 كاميرا</dt><dd>في 152 دولة بثها موقع واحد عام 2014 لأن أصحابها لم يغيروا كلمة مرور المصنع، وبقي منها أكثر من ألفين متاحا حتى عام 2025.</dd><dd class="src"><a href="https://en.wikipedia.org/wiki/Insecam" rel="noopener">المصدر</a></dd></div>
+    </dl>
 
-    <h3 class="eng-h">ليس شودان وحده</h3>
-    <p>ويعمل بالطريقة نفسها محركات أخرى كثيرة، منها Censys الذي أسسه عام 2015 باحثو جامعة ميشيغان أنفسهم الذين صنعوا أداة ZMap، وBinaryEdge من أوروبا، وZoomEye وFOFA من الصين، إضافة إلى عشرات الجهات التي تمسح الإنترنت يوميًا لأغراض البحث والأمن.</p>
-    <div class="engine-tags"><span>Shodan</span><span>Censys</span><span>ZoomEye</span><span>FOFA</span><span>BinaryEdge</span><span>ONYPHE</span><span>Netlas</span></div>
+    <h3>ليس شودان وحده</h3>
+    <p>تعمل بهذه الطريقة محركات كثيرة، منها Censys الذي أسسه عام 2015 باحثو جامعة ميشيغان الذين صنعوا أداة ZMap، وBinaryEdge من أوروبا، وZoomEye وFOFA من الصين، ومنها ONYPHE وNetlas، إضافة إلى عشرات الجهات التي تمسح الإنترنت يوميا للبحث والأمن.</p>
 
-    <div class="callout">
-      <p>هذه المحركات لا تخترق شيئًا، بل تُظهر ما هو مكشوف أصلًا، فإذا اجتمع في جهاز منفذ ممرَّر إلى الإنترنت وكلمة مرور مصنع صار في متناول كل من يبحث، وهذا ما يكشفه سُور من داخل بيتك قبل أن تجده هذه المحركات من خارجه.</p>
-    </div>
+    <p class="pull">لا تخترق هذه المحركات شيئا، بل تظهر ما هو مكشوف أصلا، فإذا اجتمع في جهاز منفذ ممرر إلى الإنترنت وكلمة مرور مصنع صار في متناول كل من يبحث، وهذا ما يكشفه سور من داخل بيتك قبل أن تجده هي من خارجه.</p>
 
-    <h3 class="eng-h">ماذا تفعل</h3>
+    <h3>ماذا تفعل</h3>
     <ul class="todo">
-      <li>لا تمرّر منافذ أجهزتك إلى الإنترنت، وعطّل UPnP في الراوتر إن لم تحتجه</li>
-      <li>غيّر كلمة مرور المصنع في كل جهاز فور تركيبه</li>
-      <li>حدّث برامج الراوتر والكاميرات وأجهزة البث باستمرار</li>
-      <li>افحص شبكتك من الداخل بسُور، وابحث في شودان عن عنوان بيتك أنت فقط لترى ما سجّله عنه</li>
+      <li>لا تمرر منافذ أجهزتك إلى الإنترنت، وأوقف UPnP في الراوتر إن لم تحتج إليه</li>
+      <li>غير كلمة مرور المصنع في كل جهاز فور تركيبه</li>
+      <li>حدث برامج الراوتر والكاميرات وأجهزة البث باستمرار</li>
+      <li>افحص شبكتك من الداخل بسور، وابحث في شودان عن عنوان بيتك وحده لترى ما سجله عنه</li>
     </ul>
-    <p class="muted small">لا يتصل سُور بهذه المحركات ولا يرسل إليها شيئًا، بل يرى من داخل شبكتك ما قد تراه هي من خارجها.</p>
+    <p class="muted">لا يتصل سور بهذه المحركات ولا يرسل إليها شيئا، فهو يرى من داخل شبكتك ما قد تراه هي من خارجها.</p>
 
-    <details class="sources">
-      <summary>مصادر هذا القسم</summary>
+    <div class="sources">
+      <h3>مصادر أخرى لهذا القسم</h3>
       <ul>
         <li><a href="https://en.wikipedia.org/wiki/Shodan_(website)" rel="noopener">شودان ومؤسسه وسنة إطلاقه، ويكيبيديا</a></li>
         <li><a href="https://book.shodan.io/behind-the-scenes/crawler-algorithm/" rel="noopener">طريقة عمل ماسحات شودان، الدليل الرسمي</a></li>
@@ -173,50 +182,47 @@
         <li><a href="https://hackertarget.com/remote-access-granted/" rel="noopener">نشأة Censys عام 2015، HackerTarget</a></li>
         <li><a href="https://link.springer.com/chapter/10.1007/978-981-33-4922-3_15" rel="noopener">دراسة مقارنة لمحركات البحث في الأجهزة وبلدانها، Springer</a></li>
       </ul>
-    </details>
+    </div>
   </div>
 
-  <div class="en">
+  <div class="wrap en">
     <h2>Shodan and the others</h2>
-    <p class="lede">Shodan is a search engine John Matherly launched in 2009, but it does not index web pages the way Google does. It indexes the devices connected to the internet themselves, such as routers, cameras, servers, storage and industrial control systems, and records what each one announces about itself so anyone can search it.</p>
+    <p class="lede">Shodan is a search engine John Matherly launched in 2009. It does not index web pages the way Google does. It indexes the devices connected to the internet, such as routers, cameras, servers, storage and industrial control systems, and records what each one announces about itself so that anyone can search it.</p>
 
-    <h3 class="eng-h">How it works</h3>
+    <h3>How it finds them</h3>
     <ol class="pipeline">
-      <li><b>Picks an address and a port</b><span>Its scanners run around the clock from many places in the world, each picking a random internet address and a random port.</span></li>
-      <li><b>Connects to the device</b><span>It tries that port, and if a device answers, it knows there is a service open to the internet.</span></li>
+      <li><b>Picks an address and a port</b><span>Its scanners run day and night from many places in the world, each picking a random internet address and a random port.</span></li>
+      <li><b>Connects to the device</b><span>It tries that port, and if a device answers it knows there is a service exposed to the internet.</span></li>
       <li><b>Records what it announces</b><span>It keeps the message the service introduces itself with, which usually names the device, its model and its software version.</span></li>
-      <li><b>Makes it searchable</b><span>It adds the record to an index anyone can search by country, device type or port, then starts again, covering the whole internet at least once a week.</span></li>
+      <li><b>Makes it searchable</b><span>It adds the record to an index anyone can search by country, device type or port, then starts again and covers the whole internet at least once a week.</span></li>
     </ol>
 
-    <h3 class="eng-h">The facts in numbers</h3>
-    <div class="facts">
-      <div class="fact"><b>5 minutes</b><p>is enough for most known scanners to reach a new device that comes online, according to a 2024 measurement by GreyNoise.</p><a href="https://www.greynoise.io/blog/checking-it-twice-profiling-benign-internet-scanners----2024-edition" rel="noopener">Source</a></div>
-      <div class="fact"><b>45 minutes</b><p>is all one computer needs to scan every internet address on one port, and a faster link brings it to about five, as University of Michigan researchers showed in 2013.</p><a href="https://zmap.io/paper.pdf" rel="noopener">Source</a></div>
-      <div class="fact"><b>Every week</b><p>Shodan covers the whole internet at least once, while its scanners never stop.</p><a href="https://help.shodan.io/mastery/data_timeline" rel="noopener">Source</a></div>
-      <div class="fact"><b>24 hours</b><p>is enough for changes to show up in Shodan and Censys results once seen, according to a 2021 academic study.</p><a href="https://www.ndss-symposium.org/wp-content/uploads/madweb2021_23009_paper.pdf" rel="noopener">Source</a></div>
-      <div class="fact"><b>62</b><p>default username and password pairs were all Mirai needed in 2016 to take over hundreds of thousands of cameras and routers.</p><a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets" rel="noopener">Source</a></div>
-      <div class="fact"><b>73,000</b><p>cameras in 152 countries were streamed by a single website in 2014 because their owners never changed the factory password, and over two thousand were still accessible in 2025.</p><a href="https://en.wikipedia.org/wiki/Insecam" rel="noopener">Source</a></div>
-    </div>
+    <h3>What the measurements say</h3>
+    <dl class="facts">
+      <div><dt>5 minutes</dt><dd>is enough for most known scanners to reach a new device that comes online, according to a 2024 measurement by GreyNoise.</dd><dd class="src"><a href="https://www.greynoise.io/blog/checking-it-twice-profiling-benign-internet-scanners----2024-edition" rel="noopener">Source</a></dd></div>
+      <div><dt>45 minutes</dt><dd>is what one computer needs to scan every internet address on one port, and a faster link brings it to about five, as University of Michigan researchers showed in 2013.</dd><dd class="src"><a href="https://zmap.io/paper.pdf" rel="noopener">Source</a></dd></div>
+      <div><dt>Every week</dt><dd>Shodan covers the whole internet at least once, and its scanners never stop.</dd><dd class="src"><a href="https://help.shodan.io/mastery/data_timeline" rel="noopener">Source</a></dd></div>
+      <div><dt>24 hours</dt><dd>is enough for changes to show up in Shodan and Censys results once seen, according to a 2021 academic study.</dd><dd class="src"><a href="https://www.ndss-symposium.org/wp-content/uploads/madweb2021_23009_paper.pdf" rel="noopener">Source</a></dd></div>
+      <div><dt>62 pairs</dt><dd>of default usernames and passwords were all the Mirai malware needed in 2016 to take over hundreds of thousands of cameras and routers.</dd><dd class="src"><a href="https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets" rel="noopener">Source</a></dd></div>
+      <div><dt>73,000 cameras</dt><dd>in 152 countries were streamed by a single website in 2014 because their owners never changed the factory password, and over two thousand were still accessible in 2025.</dd><dd class="src"><a href="https://en.wikipedia.org/wiki/Insecam" rel="noopener">Source</a></dd></div>
+    </dl>
 
-    <h3 class="eng-h">Not only Shodan</h3>
-    <p>Many other engines work the same way, among them Censys, founded in 2015 by the same University of Michigan researchers who built ZMap, BinaryEdge from Europe, and ZoomEye and FOFA from China, alongside dozens of organisations that scan the internet every day for research and security.</p>
-    <div class="engine-tags"><span>Shodan</span><span>Censys</span><span>ZoomEye</span><span>FOFA</span><span>BinaryEdge</span><span>ONYPHE</span><span>Netlas</span></div>
+    <h3>Not only Shodan</h3>
+    <p>Many engines work this way, among them Censys, founded in 2015 by the University of Michigan researchers who built ZMap, BinaryEdge from Europe, ZoomEye and FOFA from China, and ONYPHE and Netlas, alongside dozens of organisations that scan the internet every day for research and security.</p>
 
-    <div class="callout">
-      <p>These engines break into nothing. They show what is already exposed. When a device has a port forwarded to the internet and a factory password, it is within reach of anyone who searches, and that is what Soor finds from inside your home before these engines find it from outside.</p>
-    </div>
+    <p class="pull">These engines break into nothing. They show what is already exposed. When a device has a port forwarded to the internet and a factory password, it is within reach of anyone who searches, and that is what Soor finds from inside your home before they find it from outside.</p>
 
-    <h3 class="eng-h">What to do</h3>
+    <h3>What to do</h3>
     <ul class="todo">
       <li>Do not forward your devices' ports to the internet, and turn off UPnP on the router if you do not need it</li>
       <li>Change the factory password on every device as soon as you set it up</li>
       <li>Keep the router, cameras and streaming boxes updated</li>
       <li>Check your network from inside with Soor, and look up your own home address on Shodan, only yours, to see what it has recorded</li>
     </ul>
-    <p class="muted small">Soor never contacts these engines or sends them anything. It sees from inside your network what they might see from outside.</p>
+    <p class="muted">Soor never contacts these engines or sends them anything. It sees from inside your network what they might see from outside.</p>
 
-    <details class="sources">
-      <summary>Sources for this section</summary>
+    <div class="sources">
+      <h3>More sources for this section</h3>
       <ul>
         <li><a href="https://en.wikipedia.org/wiki/Shodan_(website)" rel="noopener">Shodan, its founder and launch year, Wikipedia</a></li>
         <li><a href="https://book.shodan.io/behind-the-scenes/crawler-algorithm/" rel="noopener">How Shodan's crawlers work, official guide</a></li>
@@ -224,91 +230,107 @@
         <li><a href="https://hackertarget.com/remote-access-granted/" rel="noopener">The origins of Censys in 2015, HackerTarget</a></li>
         <li><a href="https://link.springer.com/chapter/10.1007/978-981-33-4922-3_15" rel="noopener">A survey of cyberspace search engines and where they come from, Springer</a></li>
       </ul>
-    </details>
+    </div>
   </div>
 </section>
 
 <section id="how">
-  <div class="ar"><h2>كيف يعمل</h2></div>
-  <div class="en"><h2>How it works</h2></div>
-  <div class="steps">
-    <div class="step"><span class="n"></span><div>
-      <div class="ar"><h3>يرسم خريطة شبكتك</h3><p>يجد الأجهزة المتصلة بشبكتك ويقرأ ما تعلنه من منافذ وخدمات، دون أن يجرب كلمة مرور أو يستغل ثغرة، فهو يطرق الأبواب فقط.</p></div>
-      <div class="en"><h3>Maps your network</h3><p>It finds the connected devices and reads the ports and services they announce, without trying a password or exploiting a flaw. It only knocks on doors.</p></div>
-    </div></div>
-    <div class="step"><span class="n"></span><div>
-      <div class="ar"><h3>يتعرّف ويقيّم</h3><p>يطابق كل جهاز بقاعدة معرفة محمولة داخله، فيعرف طُرز الكاميرات المعروفة بكلمة مرور المصنع، والمنافذ التي لا ينبغي أن تكون مفتوحة.</p></div>
-      <div class="en"><h3>Identifies and judges</h3><p>It matches each device against a knowledge base carried inside it, so it knows the camera models known for factory passwords and the ports that should not be open.</p></div>
-    </div></div>
-    <div class="step"><span class="n"></span><div>
-      <div class="ar"><h3>يفحص الراوتر</h3><p>يقرأ جدول المنافذ الممرَّرة إلى الإنترنت في الراوتر، فيميّز الجهاز المكشوف للخارج من الجهاز الآمن داخل الشبكة.</p></div>
-      <div class="en"><h3>Checks the router</h3><p>It reads the router's table of ports forwarded to the internet, telling a device exposed to the outside from a safe device inside the network.</p></div>
-    </div></div>
-    <div class="step"><span class="n"></span><div>
-      <div class="ar"><h3>يشرح ويرشدك إلى الحل</h3><p>يحوّل كل اكتشاف إلى جملة يفهمها غير المختص مع خطوة إصلاح واضحة، بالعربية والإنجليزية، وأنت وحدك من يرسل التقرير إن أردت مشاركته.</p></div>
-      <div class="en"><h3>Explains and guides the fix</h3><p>It turns each finding into a sentence a non-specialist understands with a clear fix, in Arabic and English. You alone send the report if you choose to share it.</p></div>
-    </div></div>
+  <div class="wrap">
+    <h2 class="ar">كيف يعمل سور</h2>
+    <h2 class="en">How Soor works</h2>
+    <ol class="steps">
+      <li>
+        <h3><span class="ar">يرسم خريطة شبكتك</span><span class="en">Maps your network</span></h3>
+        <p class="ar">يجد الأجهزة المتصلة بشبكتك ويقرأ ما تعلنه من منافذ وخدمات، ولا يجرب كلمة مرور ولا يستغل ثغرة، فهو يطرق الأبواب فقط.</p>
+        <p class="en">It finds the connected devices and reads the ports and services they announce. It tries no password and exploits no flaw. It only knocks on doors.</p>
+      </li>
+      <li>
+        <h3><span class="ar">يعرف الجهاز ويحكم عليه</span><span class="en">Identifies and judges</span></h3>
+        <p class="ar">يطابق كل جهاز بقاعدة معرفة محفوظة داخله، فيعرف طرز الكاميرات التي تباع بكلمة مرور مصنع معروفة والمنافذ التي لا ينبغي أن تكون مفتوحة.</p>
+        <p class="en">It matches each device against a knowledge base it carries, so it knows the camera models sold with a known factory password and the ports that should not be open.</p>
+      </li>
+      <li>
+        <h3><span class="ar">يفحص الراوتر</span><span class="en">Checks the router</span></h3>
+        <p class="ar">يقرأ في الراوتر جدول المنافذ الممررة إلى الإنترنت، فيفرق بين جهاز مكشوف للخارج وجهاز آمن داخل الشبكة.</p>
+        <p class="en">It reads the router's table of ports forwarded to the internet, and tells a device exposed to the outside from one that is safe inside the network.</p>
+      </li>
+      <li>
+        <h3><span class="ar">يشرح لك الحل</span><span class="en">Explains the fix</span></h3>
+        <p class="ar">يحول كل ملاحظة إلى جملة يفهمها غير المختص ومعها طريقة إصلاحها بالعربية والإنجليزية، ولا يخرج التقرير من هاتفك إلا إذا شاركته أنت.</p>
+        <p class="en">It turns each finding into a sentence a non-specialist understands, with its fix, in Arabic and English. The report leaves your phone only if you share it.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section id="camera">
-  <div class="ar">
-    <h2>الكاميرات وكلمة مرور المصنع</h2>
-    <p>الكاميرا تظهر في <a href="#engines">محركات الفحص العامة</a> لسببين مترابطين: أن الراوتر مرّر منفذها إلى الإنترنت، وأنها ما زالت على كلمة مرور المصنع، وسُور يعالج السببين معًا من داخل الشبكة قبل أن يجدها الماسح الخارجي.</p>
-    <p>سُور لا يجرّب كلمة مرور على أي كاميرا، لأن هذا يجعله أداة هجوم، بل يكشف الضعف بثلاث طرق دفاعية: يقرأ جدول UPnP في الراوتر ليعرف إن كان منفذ الكاميرا مفتوحًا إلى الإنترنت، ويتعرّف على طراز الكاميرا فيقول لك إن هذا الطراز يُشحن ببيانات دخول معروفة للعامة، ويقرأ صفحة دخولها إن أعلنت أنها بلا كلمة مرور أو قبلت البث دون مصادقة.</p>
-    <p class="muted">ومثل هذه القوائم من بيانات المصنع هو ما تستعمله برمجيات خبيثة كميراي لاقتحام الأجهزة، أما محركات الفحص فلا تجرّب كلمات المرور بل تسجّل ما تعلنه الأجهزة فقط، ووجود القائمة في المشروع للتوعية بضرورة تغييرها لا لاستعمالها.</p>
-  </div>
-  <div class="en">
-    <h2>Cameras and the factory password</h2>
-    <p>A camera appears on <a href="#engines">public scanning engines</a> for two linked reasons: the router forwarded its port to the internet, and it is still on its factory password. Soor addresses both from inside the network before an outside scanner finds it.</p>
-    <p>Soor never tries a password on any camera, because that would make it an attack tool. Instead it detects the weakness three defensive ways: it reads the router's UPnP table to see whether the camera's port is open to the internet, it identifies the camera model and tells you that model ships with publicly known login details, and it reads the login page when it announces it has no password set or serves the stream without authentication.</p>
-    <p class="muted">Lists of factory credentials like this one are what malware such as Mirai uses to break into devices. Scanning engines do not try passwords; they only record what devices announce. The list is in the project to raise awareness that these passwords must be changed, not to be used.</p>
+  <div class="wrap split">
+    <div>
+      <div class="ar">
+        <h2>الكاميرات وكلمة مرور المصنع</h2>
+        <p>تظهر الكاميرا في <a href="#engines">محركات الفحص العامة</a> لسببين مترابطين، أولهما أن الراوتر مرر منفذها إلى الإنترنت، وثانيهما أنها ما زالت على كلمة مرور المصنع، ويكشف سور السببين من داخل الشبكة قبل أن يجدها ماسح من الخارج.</p>
+        <p>لا يجرب سور كلمة مرور على أي كاميرا لأن ذلك يجعله أداة هجوم، بل يكشف الضعف بثلاث طرق دفاعية، فيقرأ جدول UPnP في الراوتر ليعرف هل منفذ الكاميرا مفتوح للإنترنت، ويعرف طراز الكاميرا فينبهك إلى أنه يباع ببيانات دخول معروفة للعامة، ويقرأ صفحة دخولها إن أعلنت أنها بلا كلمة مرور أو قبلت البث دون مصادقة.</p>
+        <p class="muted">تستعمل البرمجيات الخبيثة مثل ميراي قوائم بيانات المصنع لاقتحام الأجهزة، أما محركات الفحص فلا تجرب كلمات المرور وإنما تسجل ما تعلنه الأجهزة، ووجود القائمة في سور للتنبيه إلى تغييرها لا لاستعمالها.</p>
+      </div>
+      <div class="en">
+        <h2>Cameras and the factory password</h2>
+        <p>A camera appears on <a href="#engines">public scanning engines</a> for two linked reasons: the router forwarded its port to the internet, and it is still on its factory password. Soor finds both from inside the network before a scanner finds the camera from outside.</p>
+        <p>Soor never tries a password on any camera, because that would make it an attack tool. It detects the weakness in three defensive ways. It reads the router's UPnP table to see whether the camera's port is open to the internet, it identifies the camera model and tells you that it ships with publicly known login details, and it reads the login page when the camera announces it has no password or serves the stream without authentication.</p>
+        <p class="muted">Malware such as Mirai uses lists of factory credentials to break into devices. Scanning engines do not try passwords, they record what devices announce. The list is in Soor to warn owners to change them, not to be used.</p>
+      </div>
+    </div>
+    <div class="phone">
+      <img class="ar" src="assets/screens/detail-ar.webp" width="660" height="1434" loading="lazy" alt="شاشة الكاميرا في تطبيق سور، وفيها ما تعنيه الملاحظة وطريقة الحل">
+      <img class="en" src="assets/screens/detail-en.webp" width="660" height="1434" loading="lazy" alt="The camera finding in the Soor app, with what it means and how to fix it">
+    </div>
   </div>
 </section>
 
 <section id="get">
-  <div class="ar">
-    <h2>احصل على سُور</h2>
-    <p class="lede">سُور منشور على App Store، وعلى Google Play ما زال في الاختبار المغلق قبل نشره للجميع، والانضمام إليه مفتوح لمن يرغب، وكل مختبِر يقرّب يوم النشر.</p>
-    <p class="muted">سُور لشبكة بيتك أو لشبكة أنت مسؤول عنها، وفحص شبكة لا تملكها، كشبكة مقهى أو مطار أو مكان عمل، قد يخالف القانون وهو خلاف الغرض من التطبيق.</p>
-  </div>
-  <div class="en">
-    <h2>Get Soor</h2>
-    <p class="lede">Soor is on the App Store. On Google Play it is still in closed testing before its public release; joining is open to anyone, and every tester brings the release day closer.</p>
-    <p class="muted">Soor is for your home network, or a network you are responsible for. Scanning a network you do not own, such as a café, airport or workplace, may be against the law and is not what the app is for.</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span class="ar">أندرويد</span><span class="en">Android</span></h3>
-      <p class="ar">أرسل بريد حسابك في Google إلى <a href="mailto:site@hotmail.com?subject=Soor%20Android">site@hotmail.com</a> لنضيفك إلى المختبرين، ثم افتح <a href="https://play.google.com/apps/testing/com.eworldq8.soor">رابط الاشتراك</a> واضغط «أصبح مختبِرًا»، ويصلك التطبيق وتحديثاته من Google Play مباشرة.</p>
-      <p class="en">Send the email of your Google account to <a href="mailto:site@hotmail.com?subject=Soor%20Android">site@hotmail.com</a> to be added as a tester, then open the <a href="https://play.google.com/apps/testing/com.eworldq8.soor">opt-in link</a> and tap Become a tester. The app and its updates then come straight from Google Play.</p>
+  <div class="wrap">
+    <div class="ar">
+      <h2>تنزيل سور</h2>
+      <p class="lede">سور منشور على App Store، أما على Google Play فما زال في الاختبار المغلق قبل نشره للجميع، ويستطيع من يرغب أن ينضم إلى المختبرين.</p>
     </div>
-    <div class="card">
-      <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg><span class="ar">آيفون</span><span class="en">iPhone</span></h3>
-      <p class="ar">سُور منشور على App Store، فثبّته من <a href="https://apps.apple.com/kw/app/id6815804211">صفحته في المتجر</a> وتصلك تحديثاته منه.</p>
-      <p class="en">Soor is on the App Store. Install it from <a href="https://apps.apple.com/kw/app/id6815804211">its store page</a> and updates come from there.</p>
+    <div class="en">
+      <h2>Download Soor</h2>
+      <p class="lede">Soor is on the App Store. On Google Play it is still in closed testing before its public release, and anyone who wants to can join the testers.</p>
     </div>
-    <div class="card">
-      <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="ar">مفتوح المصدر</span><span class="en">Open source</span></h3>
-      <p class="ar">الشيفرة كلها على <a href="https://github.com/SiteQ8/Soor">GitHub</a>، ومن يحب البناء بنفسه يجد فيها تطبيقي الأندرويد والآيفون والموقع والمحرك المشترك بينها.</p>
-      <p class="en">Everything is on <a href="https://github.com/SiteQ8/Soor">GitHub</a>: the Android and iPhone apps, this site, and the engine they share, for anyone who prefers to build it themselves.</p>
-    </div>
+    <dl class="gets">
+      <div>
+        <dt><span class="ar">آيفون</span><span class="en">iPhone</span></dt>
+        <dd class="ar">ثبته من <a href="https://apps.apple.com/kw/app/id6815804211">صفحته في App Store</a>، وتصلك تحديثاته منها.</dd>
+        <dd class="en">Install it from <a href="https://apps.apple.com/kw/app/id6815804211">its App Store page</a>, and updates come from there.</dd>
+      </div>
+      <div>
+        <dt><span class="ar">أندرويد</span><span class="en">Android</span></dt>
+        <dd class="ar">أرسل بريد حسابك في Google إلى <a href="mailto:site@hotmail.com?subject=Soor%20Android">site@hotmail.com</a> لنضيفك إلى المختبرين، ثم افتح <a href="https://play.google.com/apps/testing/com.eworldq8.soor">رابط الاشتراك</a> واضغط «أصبح مختبرا»، ويصلك التطبيق وتحديثاته من Google Play مباشرة.</dd>
+        <dd class="en">Send the email of your Google account to <a href="mailto:site@hotmail.com?subject=Soor%20Android">site@hotmail.com</a> to be added as a tester, then open the <a href="https://play.google.com/apps/testing/com.eworldq8.soor">opt-in link</a> and tap Become a tester. The app and its updates then come straight from Google Play.</dd>
+      </div>
+      <div>
+        <dt><span class="ar">الشيفرة</span><span class="en">The code</span></dt>
+        <dd class="ar">تجد على <a href="https://github.com/SiteQ8/Soor">GitHub</a> تطبيقي آيفون وأندرويد وهذا الموقع والمحرك المشترك بينها، لمن يحب أن يبنيها بنفسه.</dd>
+        <dd class="en">The iPhone and Android apps, this site and the engine they share are on <a href="https://github.com/SiteQ8/Soor">GitHub</a>, for anyone who prefers to build them.</dd>
+      </div>
+    </dl>
+    <p class="muted ar">سور لشبكة بيتك أو لشبكة أنت مسؤول عنها، وقد يخالف القانون فحص شبكة لا تملكها كشبكة مقهى أو مطار أو مكان عمل، وليس هذا غرض التطبيق.</p>
+    <p class="muted en">Soor is for your home network or a network you are responsible for. Scanning a network you do not own, such as that of a café, an airport or a workplace, may be against the law and is not what the app is for.</p>
   </div>
 </section>
 
-<section id="privacy">
-  <div class="privacy">
+<section id="privacy" class="band">
+  <div class="wrap">
     <div class="ar">
       <h2>لا يجمع بياناتك</h2>
-      <p>سُور يعمل داخل هاتفك بالكامل، فلا حساب ولا خادم لنا ولا يخرج بشيء عنك، ومعرفته كلها مشحونة داخله، ولا يتصل إلا بعناوين داخل شبكة بيتك، إذ في شيفرته قاعدة ترفض أي عنوان خارجها قبل أن يتصل به، وتُختبر هذه القاعدة آليًا مع كل بناء، ويمكنك أن تتحقق منها بنفسك في الشيفرة المفتوحة.</p>
-    <p class="muted">وتطلب نسخة الأندرويد إذن الإنترنت لأن أندرويد يشترطه لأي اتصال بالشبكة حتى داخل البيت، أما ما يُبقي سُور في بيتك فهو تلك القاعدة لا غياب الإذن.</p>
-    <p><a href="privacy.html">سياسة الخصوصية كاملة</a></p>
+      <p class="lede">يعمل سور كله داخل هاتفك بلا حساب ولا خادم ولا يخرج منه شيء عنك، ولا يتصل إلا بعناوين داخل شبكة بيتك لأن في شيفرته قاعدة ترفض أي عنوان خارجها قبل الاتصال به، وتختبر هذه القاعدة آليا مع كل بناء، ويستطيع من شاء أن يتحقق منها في الشيفرة.</p>
+      <p>ويطلب على أندرويد إذن الإنترنت لأن النظام يشترطه لأي اتصال بالشبكة حتى داخل البيت، وما يبقي سور في بيتك هو تلك القاعدة لا غياب الإذن.</p>
+      <p><a href="privacy.html">سياسة الخصوصية كاملة</a></p>
     </div>
     <div class="en">
       <h2>It collects nothing</h2>
-      <p>Soor runs entirely inside your phone. No account, no server of ours, and it takes nothing about you out. All its knowledge is shipped inside it, and it only ever connects to addresses inside your home network: a rule in its code refuses any other address before connecting, the rule is tested automatically on every build, and you can verify it yourself in the open source.</p>
-    <p class="muted">The Android version asks for the internet permission because Android requires it for any network connection, even inside the home. What keeps Soor in your home is that rule, not the absence of a permission.</p>
-    <p><a href="privacy.html">The full privacy policy</a></p>
+      <p class="lede">Soor runs entirely inside your phone, with no account and no server, and nothing about you leaves it. It only connects to addresses inside your home network: a rule in its code refuses any other address before connecting, the rule is tested on every build, and anyone can check it in the code.</p>
+      <p>On Android it asks for the internet permission because the system requires it for any network connection, even inside the home. What keeps Soor in your home is that rule, not the absence of a permission.</p>
+      <p><a href="privacy.html">The full privacy policy</a></p>
     </div>
   </div>
 </section>
@@ -316,15 +338,51 @@
 </main>
 
 <footer>
-  <span class="ar">سُور &mdash; مشروع مفتوح المصدر من SiteQ8</span>
-  <span class="en">Soor &mdash; an open source project by SiteQ8</span>
-  <span class="spacer"></span>
-  <a href="https://github.com/SiteQ8/Soor"><span class="ar">GitHub</span><span class="en">GitHub</span></a>
+  <div class="wrap">
+    <p><span class="ar">سور من عمل</span><span class="en">Soor is made by</span> <a href="https://3li.info" rel="author"><span class="ar">علي العنزي</span><span class="en">Ali AlEnezi</span></a></p>
+    <nav aria-label="Links | روابط">
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <a href="privacy.html"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a>
+      <a href="https://github.com/SiteQ8/Soor"><span class="ar">الشيفرة على GitHub</span><span class="en">Code on GitHub</span></a>
+    </nav>
+  </div>
 </footer>
 
 <script src="engine/soor.js"></script>
 <script src="engine/report.js"></script>
 <script src="app.js"></script>
 <script src="lab.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">سور عمل مستقل لعلي العنزي ولا يمثل أي جهة، والبيت المعروض في هذه الصفحة افتراضي، أما التطبيق فلشبكة بيتك أو لشبكة أنت مسؤول عنها لأن فحص غيرها قد يخالف القانون، ولا تعني النتيجة السليمة أن الشبكة خالية من الثغرات.</span><span data-l="en" lang="en" dir="ltr">Soor is independent work by Ali AlEnezi and represents no company or authority. The home on this page is made up. Use the app on your own network or on one you are responsible for, because scanning any other may be against the law. A clean result does not mean that a network has no weakness.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#soorlab .lab-homes" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ثلاثة بيوت</span><span data-l="en" lang="en" dir="ltr">Three homes</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر بيتا يفحصه سور أمامك، من بيت مكشوف للإنترنت إلى بيت شبه محصن.</span><span data-l="en" lang="en" dir="ltr">Pick one and Soor scans it in front of you, from a home exposed to the internet to one that is nearly fortified.</span></p></div>
+      <div class="sq-step" data-at="#soorlab .lab-stage" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خريطة الشبكة</span><span data-l="en" lang="en" dir="ltr">The map of the network</span></h2><p><span data-l="ar" lang="ar" dir="rtl">فوق السور الإنترنت وتحته البيت، ولون كل جهاز يبين خطورة ما وجده سور فيه.</span><span data-l="en" lang="en" dir="ltr">The internet is above the wall and the home below it. The colour of a device shows how serious its finding is.</span></p></div>
+      <div class="sq-step" data-at="#soorlab .lab-panel" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الحكم والحل</span><span data-l="en" lang="en" dir="ltr">The verdict and the fix</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط على جهاز لترى منافذه وحكم سور عليه، ثم طبق الحل فيعيد المحرك حكمه.</span><span data-l="en" lang="en" dir="ltr">Tap a device for its ports and the verdict on it, then apply the fix and the engine judges again.</span></p></div>
+      <div class="sq-step" data-at="#engines .facts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">محركات الفحص</span><span data-l="en" lang="en" dir="ltr">Scanning engines</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أرقام عن سرعة وصول هذه المحركات إلى الأجهزة المكشوفة، ومع كل رقم مصدره.</span><span data-l="en" lang="en" dir="ltr">How fast these engines reach an exposed device, each figure with its source.</span></p></div>
+      <div class="sq-step" data-at="#get .gets" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التنزيل</span><span data-l="en" lang="en" dir="ltr">Download</span></h2><p><span data-l="ar" lang="ar" dir="rtl">رابط App Store لآيفون، وطريقة الانضمام إلى المختبرين على أندرويد.</span><span data-l="en" lang="en" dir="ltr">The App Store link for iPhone, and how to join the testers on Android.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="soor-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

@@ -4,13 +4,13 @@
   A web page cannot scan your network, so the lab scans a hypothetical home,
   and it does so the way the app does. It discovers the devices, knocks on
   their ports, reads the router's forwarded-port table, and hands everything it
-  observed to the real engine in engine/soor.js. Every verdict on screen is the
-  engine's own, not text written for the page.
+  observed to the engine in engine/soor.js. Every verdict on screen is the
+  engine's own.
 
-  Then it lets you act. Tap a device to see the ports it opens and why they
-  matter, apply the fix, and the engine judges the home again from the changed
-  observations, exactly as a re-scan would. Close a forwarded port and the
-  breach in the wall seals in front of you.
+  Then it lets you act. Tap a device to see its open ports and why they matter,
+  apply the fix, and the engine judges the home again from the changed
+  observations, as a new scan would. Close a forwarded port and the breach in
+  the wall closes.
 
   The wall across the top is the rampart the project is named for: your home
   below it, the internet above it, where public scanners roam.
@@ -37,9 +37,11 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function lang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
-  function L(o) { return typeof o === "string" ? o : (o[lang()] || o.ar); }
+  function L(o) { return plain(typeof o === "string" ? o : (o[lang()] || o.ar)); }
   function T(ar, en) { return lang() === "ar" ? ar : en; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  /* the knowledge files are shared with the apps and carry vowel marks, the page does not */
+  function plain(t) { return (t || "").replace(/[\u064B-\u0652\u0670]/g, ""); }
 
   /* ---------- what a person can do about a finding ----------
      Each fix changes the observations the way the real change would show up
@@ -49,7 +51,7 @@
 
   var FIXES = {
     "upnp-off": {
-      label: { ar: "عطّل UPnP في الراوتر", en: "Turn off UPnP on the router" },
+      label: { ar: "أوقف UPnP في الراوتر", en: "Turn off UPnP on the router" },
       applies: function (d) { return has(d, function (o) { return o.port === 1900; }); },
       apply: function (d, h) {
         d.obs = d.obs.filter(function (o) { return o.port !== 1900; });
@@ -58,7 +60,7 @@
       }
     },
     "admin-https": {
-      label: { ar: "فعّل HTTPS في لوحة الإدارة", en: "Turn on HTTPS for the admin panel" },
+      label: { ar: "اجعل لوحة الإدارة تعمل عبر HTTPS", en: "Turn on HTTPS for the admin panel" },
       applies: function (d) { return has(d, function (o) { return o.port === 80; }); },
       apply: function (d) {
         d.obs = d.obs.filter(function (o) { return o.port !== 80; });
@@ -66,7 +68,7 @@
       }
     },
     "close-forward": {
-      label: { ar: "أغلق تمرير المنفذ في الراوتر", en: "Close the port forward on the router" },
+      label: { ar: "أوقف تمرير المنفذ في الراوتر", en: "Close the port forward on the router" },
       applies: function (d) { return has(d, function (o) { return o.internetExposed; }); },
       apply: function (d) { d.obs.forEach(function (o) { o.internetExposed = false; }); }
     },
@@ -81,17 +83,17 @@
       apply: function (d) { d.obs.forEach(function (o) { o.noAuth = false; }); }
     },
     "adb-off": {
-      label: { ar: "عطّل تصحيح الأخطاء عبر الشبكة", en: "Turn off network debugging" },
+      label: { ar: "أوقف تصحيح الأخطاء عبر الشبكة", en: "Turn off network debugging" },
       applies: function (d) { return has(d, function (o) { return o.port === 5555; }); },
       apply: function (d) { d.obs = d.obs.filter(function (o) { return o.port !== 5555; }); }
     },
     "telnet-off": {
-      label: { ar: "عطّل Telnet في الجهاز", en: "Turn off Telnet on the device" },
+      label: { ar: "أوقف Telnet في الجهاز", en: "Turn off Telnet on the device" },
       applies: function (d) { return has(d, function (o) { return o.port === 23 || o.port === 2323; }); },
       apply: function (d) { d.obs = d.obs.filter(function (o) { return o.port !== 23 && o.port !== 2323; }); }
     },
     "replace-camera": {
-      label: { ar: "افصلها واستبدلها بطراز موثوق", en: "Unplug it and replace it with a trusted model" },
+      label: { ar: "افصلها واستبدل بها طرازا موثوقا", en: "Unplug it and replace it with a trusted model" },
       applies: function (d) { return !d.removed; },
       apply: function (d) { d.removed = true; }
     },
@@ -101,7 +103,7 @@
       apply: function (d) { d.obs.forEach(function (o) { o.isNew = false; }); }
     },
     "unknown-device": {
-      label: { ar: "لا أعرفه، فافصله عن الشبكة", en: "I don't, disconnect it" },
+      label: { ar: "لا أعرفه فافصله عن الشبكة", en: "I do not know it, disconnect it" },
       applies: function (d) { return !d.removed; },
       apply: function (d) { d.removed = true; }
     }
@@ -171,7 +173,7 @@
     },
     {
       id: "nearly",
-      name: { ar: "بيت شبه محصّن", en: "Nearly fortified" },
+      name: { ar: "بيت شبه محصن", en: "Nearly fortified" },
       devices: [
         { id: "router", kind: "router", hub: true, ip: "192.168.1.1",
           name: { ar: "الراوتر", en: "Router" },
@@ -189,39 +191,39 @@
 
   var NOTES = {
     password: {
-      ar: "سُور لا يجرّب كلمات المرور أبدًا، لذا لا يستطيع أن يتأكد أنك غيّرت كلمة مرور المصنع، فيبقى هذا التذكير قائمًا حتى تتأكد بنفسك.",
+      ar: "لا يجرب سور كلمات المرور أبدا، لذلك لا يستطيع أن يتأكد من أنك غيرت كلمة مرور المصنع، ويبقى هذا التذكير حتى تتأكد بنفسك.",
       en: "Soor never tries passwords, so it cannot confirm you changed the factory password. This reminder stays until you check it yourself."
     },
     review: {
-      ar: "لا خطر عاجل هنا، والخدمة تستحق المراجعة من وقت لآخر فقط.",
-      en: "Nothing urgent here, the service is just worth reviewing now and then."
+      ar: "ليس هنا خطر عاجل، ويكفي أن تراجع الخدمة من وقت إلى آخر.",
+      en: "Nothing urgent here. It is enough to review the service now and then."
     },
     info: {
-      ar: "لا شيء يستحق القلق، وما بقي هنا للعلم فقط.",
-      en: "Nothing to worry about, what remains is for your information only."
+      ar: "لا شيء هنا يدعو إلى القلق، وما بقي للعلم فقط.",
+      en: "Nothing to worry about. What remains is for your information only."
     },
     clean: {
-      ar: "لا شيء في هذا الجهاز يستحق القلق.",
-      en: "Nothing on this device needs worrying about."
+      ar: "لا شيء في هذا الجهاز يدعو إلى القلق.",
+      en: "Nothing on this device is a worry."
     }
   };
 
   var STATUS = {
-    scanning: { ar: "جارٍ الفحص", en: "Scanning" },
-    exposed: { ar: "في السور ثغرة، وبيتك مرئي من الإنترنت", en: "There is a breach in the wall, your home is visible from the internet" },
-    urgent: { ar: "السور سليم، لكنّ في الداخل ما يحتاج معالجة الآن", en: "The wall holds, but something inside needs attention now" },
-    review: { ar: "السور سليم، وبقيت أمور تستحق المراجعة", en: "The wall holds, a few things are worth reviewing" },
-    clean: { ar: "السور سليم ولا شيء يستحق القلق", en: "The wall holds and nothing needs worrying about" }
+    scanning: { ar: "يجري الفحص", en: "Scanning" },
+    exposed: { ar: "في السور ثغرة، وبيتك مرئي من الإنترنت", en: "There is a breach in the wall, and your home is visible from the internet" },
+    urgent: { ar: "السور سليم، لكن في الداخل ما يحتاج إلى معالجة الآن", en: "The wall holds, but something inside needs attention now" },
+    review: { ar: "السور سليم، وبقيت أمور تستحق المراجعة", en: "The wall holds, and a few things are worth reviewing" },
+    clean: { ar: "السور سليم ولا شيء يدعو إلى القلق", en: "The wall holds and nothing is a worry" }
   };
 
   var LOG = {
-    start: { ar: "بدأ الفحص في الشبكة المحلية", en: "Scan started on the local network" },
-    probe: { ar: "فحص المنافذ الشائعة في كل جهاز", en: "Checking common ports on each device" },
-    router: { ar: "قراءة جدول المنافذ في الراوتر", en: "Reading the router's port table" },
-    judge: { ar: "المحرك يرتّب النتائج بحسب الخطورة", en: "The engine ranks the findings by severity" },
-    done: { ar: "انتهى الفحص، فاضغط أي جهاز", en: "Scan complete, tap any device" },
-    fixed: { ar: "طُبّق الحل وأعاد المحرك حكمه", en: "Fix applied, the engine judged again" },
-    sealed: { ar: "رُمّم السور", en: "The wall is sealed" }
+    start: { ar: "بدأ الفحص في شبكة البيت", en: "Scan started on the home network" },
+    probe: { ar: "يفحص المنافذ الشائعة في كل جهاز", en: "Checking common ports on each device" },
+    router: { ar: "يقرأ جدول المنافذ في الراوتر", en: "Reading the router's port table" },
+    judge: { ar: "يرتب المحرك ما وجده بحسب خطورته", en: "The engine ranks the findings by severity" },
+    done: { ar: "انتهى الفحص، فاضغط على أي جهاز", en: "Scan complete, tap any device" },
+    fixed: { ar: "طبقت الحل فأعاد المحرك حكمه", en: "Fix applied, the engine judged again" },
+    sealed: { ar: "التأم السور", en: "The wall is closed" }
   };
 
   /* ---------- state ---------- */
@@ -452,7 +454,7 @@
       ex.forEach(function (n, i) {
         later(i * 260, function () {
           breaches.push({ node: n, x: clampX(n.x), open: 0, seal: 0, state: "forming", spotted: false });
-          log([{ ar: "منفذ ممرَّر يكشف " + n.dev.name.ar + " للإنترنت", en: n.dev.name.en + " exposed to the internet by a forwarded port" }]);
+          log([{ ar: "منفذ ممرر يكشف " + n.dev.name.ar + " للإنترنت", en: n.dev.name.en + " exposed to the internet by a forwarded port" }]);
           syncBreachCount();
         });
       });
@@ -561,7 +563,7 @@
   function renderStatus() {
     if (phase !== "ready") {
       ui.status.className = "lab-status tone-wait";
-      ui.status.innerHTML = '<span class="st-dot"></span><span>' + L(STATUS.scanning) + "</span>";
+      ui.status.textContent = L(STATUS.scanning);
       ui.pills.innerHTML = "";
       root.dataset.tone = "wait";
       return;
@@ -569,7 +571,7 @@
     var s = statusOf();
     root.dataset.tone = s.tone;
     ui.status.className = "lab-status tone-" + s.tone;
-    ui.status.innerHTML = '<span class="st-dot"></span><span>' + L(s.text) + "</span>";
+    ui.status.textContent = L(s.text);
     var counts = Soor.summarise(findings);
     ui.pills.innerHTML = ["critical", "high", "medium", "info"].filter(function (k) { return counts[k]; })
       .map(function (k) {
@@ -587,8 +589,8 @@
 
   function findingLine(f) {
     var r = SoorReport.render(f, knowledge, lang());
-    return '<span class="chg-sev" style="--c:' + sevVar(f.severity) + '">' + r.severity + "</span>" +
-      '<span class="chg-title">' + r.title + "</span>";
+    return '<span class="chg-sev" style="--c:' + sevVar(f.severity) + '">' + plain(r.severity) + "</span>" +
+      '<span class="chg-title">' + plain(r.title) + "</span>";
   }
 
   function changeHtml(c) {
@@ -596,26 +598,26 @@
       : '<span class="chg-title">' + T("لا شيء", "Nothing") + "</span>";
     var after;
     if (c.after === "gone") {
-      after = '<span class="chg-sev" style="--c:var(--ok)">' + T("فُصل", "Removed") + "</span>" +
+      after = '<span class="chg-sev" style="--c:var(--ok)">' + T("مفصول", "Removed") + "</span>" +
         '<span class="chg-title">' + T("خرج الجهاز من الشبكة", "The device left the network") + "</span>";
     } else if (!c.after) {
-      after = '<span class="chg-sev" style="--c:var(--ok)">' + T("أُغلق", "Closed") + "</span>" +
-        '<span class="chg-title">' + T("لا شيء يستحق القلق هنا", "Nothing worth worrying about here") + "</span>";
+      after = '<span class="chg-sev" style="--c:var(--ok)">' + T("مغلق", "Closed") + "</span>" +
+        '<span class="chg-title">' + T("لا شيء هنا يدعو إلى القلق", "Nothing here is a worry") + "</span>";
     } else if (c.before && c.before.kind === c.after.kind && c.before.severity === c.after.severity) {
       /* same verdict, but the reason behind it may have improved */
       var better = c.before.reason === "no-auth" && c.after.reason !== "no-auth";
       after = '<span class="chg-sev" style="--c:' + (better ? "var(--ok)" : sevVar(c.after.severity)) + '">' +
-        (better ? T("تحسّن", "Better") : L(SoorReport.SEVERITY[c.after.severity])) + "</span>" +
+        (better ? T("أفضل", "Better") : L(SoorReport.SEVERITY[c.after.severity])) + "</span>" +
         '<span class="chg-title">' + (better
           ? T("لم يعد يستجيب دون كلمة مرور", "No longer answers without a password")
-          : T("لم يتغيّر الحكم", "The verdict did not change")) + "</span>";
+          : T("لم يتغير الحكم", "The verdict did not change")) + "</span>";
     } else {
       after = findingLine(c.after);
     }
     return '<div class="insp-change" role="status">' +
       '<div class="chg-row"><span class="chg-k">' + T("كان", "Before") + "</span>" + before + "</div>" +
       '<div class="chg-row"><span class="chg-k">' + T("صار", "Now") + "</span>" + after + "</div>" +
-      '<div class="chg-foot">' + T("أعاد محرك سُور حكمه على البيت من جديد", "The Soor engine judged the home again") + "</div>" +
+      '<div class="chg-foot">' + T("أعاد محرك سور حكمه على البيت", "The Soor engine judged the home again") + "</div>" +
       "</div>";
   }
 
@@ -640,7 +642,7 @@
   function renderInspector() {
     if (phase !== "ready") {
       ui.inspector.innerHTML = '<p class="insp-hint">' +
-        T("انتظر حتى ينتهي الفحص، ثم اضغط أي جهاز", "Wait for the scan to finish, then tap any device") + "</p>";
+        T("انتظر حتى ينتهي الفحص، ثم اضغط على أي جهاز", "Wait for the scan to finish, then tap any device") + "</p>";
       return;
     }
     var n = byId(selected);
@@ -648,11 +650,10 @@
 
     if (!n || n.dev.removed) {
       if (lastChange && lastChange.after === "gone") {
-        html += '<div class="insp-head"><span class="insp-dot" style="background:var(--ok)"></span>' +
-          '<div class="insp-name"><b>' + L(lastChange.name) + "</b></div></div>" + changeHtml(lastChange);
+        html += '<div class="insp-head"><div class="insp-name"><b>' + L(lastChange.name) + "</b></div></div>" + changeHtml(lastChange);
       }
       html += '<p class="insp-hint">' +
-        T("اضغط أي جهاز على الخريطة أو في القائمة لترى منافذه وحكم سُور عليه", "Tap any device on the map or in the list to see its ports and Soor's verdict") + "</p>";
+        T("اضغط على أي جهاز في الخريطة أو في القائمة لترى منافذه وحكم سور عليه", "Tap any device on the map or in the list to see its ports and Soor's verdict") + "</p>";
       ui.inspector.innerHTML = html;
       return;
     }
@@ -661,38 +662,37 @@
     var fixes = (d.fixes || []).filter(function (id) { return FIXES[id] && FIXES[id].applies(d); });
 
     html += '<div class="insp-head">' +
-      '<span class="insp-dot" style="background:' + sevVar(n.sev) + '"></span>' +
       '<div class="insp-name"><b>' + L(d.name) + '</b><span class="insp-ip">' + d.ip + "</span></div>" +
       (autoPicked === n.id && fixes.length ? '<span class="insp-tag">' + T("ابدأ من هنا", "Start here") + "</span>" : "") +
       "</div>";
 
     var ports = d.obs.filter(function (o) { return o.port > 0; });
     if (ports.length) {
-      html += '<div class="insp-ports">' + ports.map(function (o) {
+      html += '<ul class="insp-ports">' + ports.map(function (o) {
         var svc = Soor.matchService(o, knowledge.services);
-        return '<span class="insp-port"><b>' + o.port + "</b>" + (svc ? "<span>" + L(svc.name) + "</span>" : "") + "</span>";
-      }).join("") + "</div>";
+        return "<li><b>" + o.port + "</b>" + (svc ? "<span>" + L(svc.name) + "</span>" : "") + "</li>";
+      }).join("") + "</ul>";
     }
 
     if (lastChange && lastChange.id === n.id) html += changeHtml(lastChange);
 
     fs.forEach(function (f) {
       var r = SoorReport.render(f, knowledge, lang());
-      var parts = splitSentences(r.detail);
+      var parts = splitSentences(plain(r.detail));
       var lead = parts.shift() || "";
       html += '<div class="insp-f" style="--c:' + sevVar(f.severity) + '">' +
-        '<div class="insp-ft"><span class="insp-sev">' + r.severity + "</span><span>" + r.title + "</span></div>" +
+        '<div class="insp-ft"><span class="insp-sev">' + plain(r.severity) + "</span><span>" + plain(r.title) + "</span></div>" +
         (lead ? '<p class="insp-detail">' + lead + "</p>" : "") +
         ((parts.length || r.fix) ? '<details class="insp-more"><summary>' + T("التفاصيل وخطوات الحل", "Details and how to fix it") + "</summary>" +
           (parts.length ? '<p class="insp-detail">' + parts.join(" ") + "</p>" : "") +
-          (r.fix ? '<div class="insp-fix"><b>' + T("الحل", "The fix") + "</b><span>" + r.fix + "</span></div>" : "") +
+          (r.fix ? '<div class="insp-fix"><b>' + T("الحل", "The fix") + "</b><span>" + plain(r.fix) + "</span></div>" : "") +
           "</details>" : "") +
         "</div>";
     });
 
     if (fixes.length) {
       html += '<div class="insp-actions"><div class="insp-label">' +
-        T("طبّق الحل وشاهد ما يتغيّر", "Apply the fix and watch what changes") + "</div>" +
+        T("طبق الحل وشاهد ما يتغير", "Apply the fix and watch what changes") + "</div>" +
         fixes.map(function (id) {
           return '<button type="button" class="fixbtn" data-fix="' + id + '">' + L(FIXES[id].label) + "</button>";
         }).join("") + "</div>";
@@ -705,10 +705,10 @@
 
   function renderDevices() {
     ui.devices.innerHTML = nodes.filter(function (n) { return n.found && !n.dev.removed; }).map(function (n) {
-      var c = phase === "ready" ? sevVar(n.sev) : "var(--rule)";
+      var sev = phase === "ready" && n.sev && n.sev !== "info" ? L(SoorReport.SEVERITY[n.sev]) : "";
       return '<button type="button" class="devbtn" data-dev="' + n.id + '" aria-pressed="' + (selected === n.id) + '"' +
-        (phase !== "ready" ? " disabled" : "") + '><span class="devdot" style="background:' + c + '"></span>' +
-        L(n.dev.name) + "</button>";
+        (phase !== "ready" ? " disabled" : "") + ">" + L(n.dev.name) +
+        (sev ? ' <span class="devsev" style="--c:' + sevVar(n.sev) + '">' + sev + "</span>" : "") + "</button>";
     }).join("");
   }
 
@@ -729,7 +729,7 @@
         if (!n.found && !n.dev.removed && sweep >= n.ang) {
           n.found = true; n.appear = 0;
           particles.push({ t: "ping", x: n.x, y: n.y, life: 1 });
-          log([{ ar: "عُثر على " + n.dev.name.ar, en: "Found: " + n.dev.name.en }]);
+          log([{ ar: "وجد سور " + n.dev.name.ar, en: "Found: " + n.dev.name.en }]);
           renderDevices();
         }
       });
@@ -749,10 +749,6 @@
         if (b.open >= 1) b.state = "open";
       } else if (b.state === "sealing") {
         b.seal = Math.min(1, b.seal + dt * 1.25);
-        if (!reduce && Math.random() < 0.7) {
-          particles.push({ t: "spark", x: b.x + (Math.random() - 0.5) * 22, y: wallY + 2,
-                           vx: (Math.random() - 0.5) * 90, vy: -60 - Math.random() * 90, life: 1 });
-        }
         if (b.seal >= 1) { b.state = "sealed"; log([LOG.sealed]); }
       } else if (b.state === "open" && !reduce && Math.random() < dt * 5) {
         particles.push({ t: "escape", x: b.x + (Math.random() - 0.5) * 10, y: wallY - 10, life: 1 });
@@ -787,7 +783,6 @@
       if (p.t === "ping") p.life -= dt * 1.1;
       else if (p.t === "ring") p.life -= dt * 1.3;
       else if (p.t === "packet") p.p += dt * 1.5;
-      else if (p.t === "spark") { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; p.life -= dt * 1.4; }
       else if (p.t === "escape") { p.y -= 34 * dt; p.life -= dt * 0.9; }
     });
     particles = particles.filter(function (p) { return p.t === "packet" ? p.p < 2 : p.life > 0; });
@@ -871,22 +866,11 @@
   }
 
   function drawBackground() {
-    var g = ctx.createLinearGradient(0, 0, 0, wallY + 14);
-    g.addColorStop(0, rgba(C.navy, C.dark ? 0.42 : 0.12));
-    g.addColorStop(1, rgba(C.navy, 0));
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, wallY + 14);
+    /* the internet above the wall, the home below it */
+    ctx.fillStyle = rgba(C.navy, C.dark ? 0.45 : 0.1);
+    ctx.fillRect(0, 0, W, wallY + 2);
 
-    ctx.fillStyle = rgba(C.ink2, C.dark ? 0.14 : 0.22);
-    for (var x = 14; x < W; x += 22) for (var y = 12; y < wallY - 16; y += 15) ctx.fillRect(x, y, 1.3, 1.3);
-
-    var hg = ctx.createRadialGradient(hubX, hubY, 10, hubX, hubY, Math.max(rx, ry) * 1.15);
-    hg.addColorStop(0, rgba(C.lite, C.dark ? 0.18 : 0.12));
-    hg.addColorStop(1, rgba(C.lite, 0));
-    ctx.fillStyle = hg;
-    ctx.fillRect(0, wallY, W, H - wallY);
-
-    ctx.strokeStyle = rgba(C.lite, C.dark ? 0.16 : 0.2);
+    ctx.strokeStyle = rgba(C.lite, C.dark ? 0.28 : 0.24);
     ctx.lineWidth = 1;
     [0.36, 0.66, 1].forEach(function (k) {
       ctx.beginPath();
@@ -895,13 +879,12 @@
     });
 
     /* where each side of the wall is */
-    var rtl = lang() === "ar";
-    ctx.font = "600 10px 'Readex Pro', system-ui, sans-serif";
+    ctx.font = "600 13px 'Readex Pro', system-ui, sans-serif";
     ctx.textBaseline = "alphabetic";
-    ctx.textAlign = rtl ? "right" : "left";
-    ctx.fillStyle = rgba(C.ink2, 0.9);
-    ctx.fillText(T("الإنترنت", "THE INTERNET"), rtl ? W - 12 : 12, 15);
-    ctx.fillText(T("بيتك", "YOUR HOME"), rtl ? W - 12 : 12, H - 10);
+    ctx.textAlign = "right";
+    ctx.fillStyle = C.ink2;
+    ctx.fillText(T("الإنترنت", "The internet"), W - 16, 24);
+    ctx.fillText(T("بيتك", "Your home"), W - 16, H - 16);
   }
 
   function drawSweep() {
@@ -910,10 +893,7 @@
     ctx.save();
     ctx.translate(hubX, hubY);
     ctx.scale(1, k);
-    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, len);
-    g.addColorStop(0, rgba(C.gold, 0.30));
-    g.addColorStop(1, rgba(C.gold, 0));
-    ctx.fillStyle = g;
+    ctx.fillStyle = rgba(C.gold, 0.16);
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.arc(0, 0, len, sweep - 0.6, sweep);
@@ -966,8 +946,6 @@
 
       var gx0 = b.x - gw / 2, gx1 = b.x + gw / 2, hh = y1 - y0;
       ctx.save();
-      ctx.shadowColor = C.crit;
-      ctx.shadowBlur = 18 * open;
       ctx.fillStyle = C.bg;
       ctx.beginPath();
       ctx.moveTo(gx0, y0);
@@ -1022,7 +1000,7 @@
       ctx.lineTo(b.x + 12, wallY - 9);
       ctx.closePath();
       ctx.fill();
-      ctx.font = "600 10px 'Readex Pro', system-ui, sans-serif";
+      ctx.font = "600 13px 'Readex Pro', system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = C.crit;
       var label = T("ماسح عام رصد الثغرة", "A public scanner found the gap");
@@ -1054,11 +1032,10 @@
     ctx.globalAlpha = alpha;
 
     if (selected === n.id && ready) {
-      var pulse = 0.5 + 0.5 * Math.sin(now / 280);
-      ctx.strokeStyle = rgba(C.gold, 0.55 + 0.35 * pulse);
+      ctx.strokeStyle = C.ink;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, r + 6 + pulse * 2, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, r + 6, 0, Math.PI * 2);
       ctx.stroke();
     }
     if (n.probe > 0) {
@@ -1069,17 +1046,12 @@
       ctx.stroke();
     }
 
-    if (ready && (n.sev === "critical" || n.sev === "high")) {
-      ctx.shadowColor = ring;
-      ctx.shadowBlur = 14 + Math.sin(now / 300) * 5;
-    }
     ctx.fillStyle = C.panel;
     ctx.beginPath();
     ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowBlur = 0;
     ctx.strokeStyle = ring;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = ready && (n.sev === "critical" || n.sev === "high") ? 3.5 : 2;
     ctx.stroke();
 
     ctx.translate(n.x, n.y);
@@ -1091,14 +1063,14 @@
     glyph(n.dev.kind, r * 0.5);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-    var fs = W < 540 ? 10 : 11;
-    ctx.font = "500 " + fs + "px 'Readex Pro', system-ui, sans-serif";
+    var fs = W < 540 ? 12 : 13;
+    ctx.font = "400 " + fs + "px 'Readex Pro', system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     var label = L(n.dev.name);
     var half = ctx.measureText(label).width / 2 + 3;
     ctx.fillStyle = selected === n.id && ready ? C.ink : C.ink2;
-    ctx.fillText(label, Math.max(half, Math.min(W - half, n.x)), n.y + r + fs + 4);
+    ctx.fillText(label, Math.max(half, Math.min(W - half, n.x)), n.y + r + fs + 7);
     ctx.restore();
   }
 
@@ -1123,11 +1095,6 @@
         ctx.fillStyle = rgba(C.gold, 0.95);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (p.t === "spark") {
-        ctx.fillStyle = rgba(C.gold, Math.max(0, p.life));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
         ctx.fill();
       } else if (p.t === "escape") {
         ctx.fillStyle = rgba(C.crit, Math.max(0, p.life) * 0.8);

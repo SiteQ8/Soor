@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Soor">
+  <rect width="64" height="64" rx="12" fill="#0033A0"/>
+  <path fill="#fff" d="M14 35V17.5h6.6V25h3.2v-7.5h6.6V25h3.2v-7.5h6.6V25h3.2v-7.5H50V35H35.5v-4.5a3.5 3.5 0 0 0-7 0V35z"/>
+  <path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M32 40l-9.5 6 9.5 6 9.5-6zM22.5 46h19"/>
+  <g fill="#fff"><circle cx="32" cy="40" r="3"/><circle cx="22.5" cy="46" r="3"/><circle cx="32" cy="52" r="3"/></g>
+  <circle cx="41.5" cy="46" r="3.4" fill="#E8A13A"/>
+</svg>

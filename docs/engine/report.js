@@ -9,7 +9,7 @@
 
   var KIND = {
     "exposed-camera-default": {
-      ar: "كاميرا مكشوفة للإنترنت بكلمة مرور مصنع",
+      ar: "كاميرا مكشوفة للإنترنت بكلمة مرور المصنع",
       en: "Camera exposed to the internet with a factory password"
     },
     "exposed-service": {
@@ -17,7 +17,7 @@
       en: "Risky service exposed to the internet"
     },
     "default-credentials": {
-      ar: "جهاز على طراز يُشحن ببيانات دخول معروفة",
+      ar: "طراز هذا الجهاز يباع ببيانات دخول معروفة",
       en: "Device on a model that ships with known login details"
     },
     "open-auth": {
@@ -35,7 +35,7 @@
   };
 
   var SEVERITY = {
-    critical: { ar: "حرِج", en: "Critical" },
+    critical: { ar: "حرج", en: "Critical" },
     high: { ar: "مرتفع", en: "High" },
     medium: { ar: "متوسط", en: "Medium" },
     low: { ar: "منخفض", en: "Low" },
@@ -77,37 +77,37 @@
 
     if (finding.kind === "exposed-camera-default") {
       detailParts.unshift(lang === "ar"
-        ? "منفذ هذه الكاميرا مرّره الراوتر إلى الإنترنت، وطرازها يُشحن ببيانات دخول معروفة، فهي قابلة لأن تظهر في محركات الفحص العامة."
+        ? "مرر الراوتر منفذ هذه الكاميرا إلى الإنترنت، وطرازها يباع ببيانات دخول معروفة، ولذلك قد تظهر في محركات الفحص العامة."
         : "This camera's port is forwarded to the internet by the router, and its model ships with known login details, so it can appear on public scanning engines.");
       fixParts.unshift(lang === "ar"
-        ? "غيّر كلمة مرور الكاميرا الآن، ثم أغلق تمرير المنفذ في الراوتر أو عطّل UPnP."
+        ? "غير كلمة مرور الكاميرا الآن، ثم أوقف تمرير المنفذ في الراوتر أو أوقف UPnP."
         : "Change the camera password now, then close the port forward on the router or disable UPnP.");
     }
 
     if (finding.kind === "exposed-service") {
       detailParts.unshift(lang === "ar"
-        ? "هذا المنفذ مرّره الراوتر إلى الإنترنت، فصار قابلًا للوصول من خارج البيت."
+        ? "مرر الراوتر هذا المنفذ إلى الإنترنت، فصار الوصول إليه ممكنا من خارج البيت."
         : "This port is forwarded to the internet by the router, so it is reachable from outside the home.");
       fixParts.unshift(lang === "ar"
-        ? "أغلق تمرير المنفذ في الراوتر أو عطّل UPnP، ثم راجع الخدمة نفسها."
+        ? "أوقف تمرير المنفذ في الراوتر أو أوقف UPnP، ثم راجع الخدمة نفسها."
         : "Close the port forward on the router or disable UPnP, then review the service itself.");
     }
 
     if (finding.kind === "default-credentials") {
       fixParts.unshift(lang === "ar"
-        ? "غيّر كلمة مرور الجهاز الآن ولا تبقِه على بيانات المصنع."
+        ? "غير كلمة مرور الجهاز الآن، ولا تتركه على بيانات المصنع."
         : "Change the device password now and do not leave it on factory details.");
     }
 
     if (finding.reason === "no-auth") {
       detailParts.push(lang === "ar"
-        ? "الخدمة استجابت دون طلب كلمة مرور، وهذا مؤكَّد من الجهاز نفسه."
+        ? "استجابت الخدمة دون أن تطلب كلمة مرور، وهذا مؤكد من الجهاز نفسه."
         : "The service answered without asking for a password, confirmed from the device itself.");
     }
 
     if (finding.kind === "new-device") {
       detailParts.push(lang === "ar"
-        ? "تحقّق أنك تعرف هذا الجهاز. إن لم تعرفه فافصله وغيّر كلمة مرور الشبكة."
+        ? "تأكد أنك تعرف هذا الجهاز، فإن لم تعرفه فافصله وغير كلمة مرور الشبكة."
         : "Check that you recognise this device. If you do not, disconnect it and change the network password.");
     }
 
