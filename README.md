@@ -1,13 +1,12 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Soor">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Soor
 
-# Soor
+<!-- film -->
+![Ten seconds of Soor: a camera open to the internet is found, and once its port is no longer forwarded nothing is exposed](docs/about/flow-en.gif)
+
+Which devices are on your home network, and which of them are open to the internet?
+
+**[Open it](https://soor.3li.info/)** | [How it works](https://soor.3li.info/about/en/) | [بالعربية](#سور-بالعربية)
+<!-- /film -->
 
 Soor is the Arabic word for a town wall. The app scans a home network the way a tester would. It finds the devices on the network, reads the ports each one leaves open, tells what is exposed to the internet from what is safe inside, and ranks what it found by severity with a fix for each finding, in Arabic and English. It runs inside the phone, with no account and no server, and it collects no data.
 
@@ -84,6 +83,14 @@ Soor is a defensive tool for your own network, or one you are responsible for. I
 
 ## سور بالعربية
 
+<!-- film-ar -->
+![عشر ثوان من سور، يجد كاميرا مكشوفة للإنترنت، ثم توقف تمرير منفذها فلا يبقى جهاز مكشوف](docs/about/flow.gif)
+
+ما الأجهزة الموجودة على شبكة بيتك، وأيها مكشوف للإنترنت؟
+
+**[افتحها](https://soor.3li.info/)** | [شرحها](https://soor.3li.info/about/)
+<!-- /film-ar -->
+
 سور تطبيق يفحص شبكة بيتك كما يفحصها المختص باختبار الاختراق، فيجد كل جهاز متصل بها ويقرأ منافذه المفتوحة، ويفرق بين ما هو مكشوف للإنترنت وما هو آمن داخل البيت، ثم يرتب ما وجده بحسب خطورته ومع كل ملاحظة طريقة إصلاحها، ويعمل داخل الهاتف بلا حساب ولا خادم ولا يجمع أي بيانات.
 
 لا يجرب سور كلمة مرور على أي كاميرا لأن ذلك يجعله أداة هجوم، بل يقرأ جدول UPnP في الراوتر ليعرف هل منفذها مفتوح للإنترنت، ويعرف طرازها فينبه إلى أنه يباع ببيانات دخول معروفة للعامة، ويقرأ صفحة دخولها إن أعلنت أنها بلا كلمة مرور.
@@ -93,43 +100,25 @@ Soor is a defensive tool for your own network, or one you are responsible for. I
 </div>
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Soor is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The network chapter of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), works through a house like this one, and the chapter on people has an exercise in which a family scans its own network and fixes what turns up.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The knowledge base of the app grows with each camera make or port that is added, and the next edition of the book takes its examples of home networks from it. It adds:
-
-- A home of seven devices, and how one forwarded port on the router puts its door camera on the internet (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- The services a home scan looks for, such as Telnet and UPnP, with what each one means and how to turn it off (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- Camera makes sold with known login details, and how a scan recognises them without trying a password (chapter 15, Telecommunications and Digital Infrastructure)
-- An exercise for a family: scan the home network and fix what turns up, with every finding in plain words (chapter 21, People, Culture and Workforce)
-
-The [About page](https://soor.3li.info/about/en/) shows where each of these lands in the book.
+Soor is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تطبيق يفحص شبكة البيت، فيجد أجهزتها ويقرأ منافذها المفتوحة ويبين ما هو مكشوف منها للإنترنت، ويشرح بالعربية والإنجليزية كيف تعالج كل ملاحظة.
+في فصل أمن الشبكات من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) بيت كهذا البيت، وفي فصل التوعية تمرين تفحص فيه الأسرة شبكتها معا وتصلح ما يظهر.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-تتسع قاعدة معرفة التطبيق مع كل طراز كاميرا أو منفذ جديد، ومنها تأخذ الطبعة التالية من الكتاب أمثلتها عن شبكة البيت.
-
-- مثال بيت فيه سبعة أجهزة، يبين كيف تصل كاميرا المدخل إلى الإنترنت من منفذ ممرر في الراوتر (الفصل 7، أمن الشبكات)
-- الخدمات التي يبحث عنها الفحص مثل Telnet وUPnP، وما يعنيه ترك كل خدمة منها تعمل وكيف توقف (الفصل 7، أمن الشبكات)
-- طرز الكاميرات التي تباع ببيانات دخول معروفة، وكيف يعرفها الفحص دون أن يجرب كلمة مرور (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
-- تمرين للأسرة تفحص فيه شبكة بيتها وتصلح ما يظهر، وكل ملاحظة فيه بكلام يفهمه غير المختص (الفصل 17، العنصر البشري والتوعية الأمنية)
-
-في [صفحة عن الأداة](https://soor.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+سور من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

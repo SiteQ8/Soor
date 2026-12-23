@@ -1,4 +1,5 @@
-Alexandria: Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)
+Readex Pro: Copyright 2019 The Readex Pro Project Authors (https://github.com/ThomasJockin/readexpro)
+Spline Sans Mono: Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -9,11 +9,11 @@
 
   Then it lets you act. Tap a device to see its open ports and why they matter,
   apply the fix, and the engine judges the home again from the changed
-  observations, as a new scan would. Close a forwarded port and the breach in
-  the wall closes.
+  observations, as a new scan would. Close a forwarded port and the opening in
+  the boundary closes.
 
-  The wall across the top is the rampart the project is named for: your home
-  below it, the internet above it, where public scanners roam.
+  The line across the top is the boundary of the home network: the home below
+  it, the internet above it, where public scanners pass.
 */
 (function () {
   "use strict";
@@ -112,9 +112,9 @@
   /* ---------- the homes ----------
      Named by the state of the network, on one axis from worst to best, never by
      who lives there or what gadgets it has, since any home can be both. Each
-     name matches the status the scan ends on: exposed to the internet (a breach
-     in the wall), weak spots inside (the wall holds, some devices inside do not),
-     and nearly fortified (only things worth reviewing). */
+     name matches the status the scan ends on: exposed to the internet, weak
+     spots inside (nothing is exposed, some devices inside are open), and nearly
+     fortified (only things worth reviewing). */
 
   var ROUTER_WEB = { port: 80, httpServer: "Router Webserver", banner: "WWW-Authenticate: Basic realm" };
   var UPNP = { port: 1900, banner: "UPnP/1.1 IGD rootDevice" };
@@ -210,10 +210,10 @@
 
   var STATUS = {
     scanning: { ar: "يجري الفحص", en: "Scanning" },
-    exposed: { ar: "في السور ثغرة، وبيتك مرئي من الإنترنت", en: "There is a breach in the wall, and your home is visible from the internet" },
-    urgent: { ar: "السور سليم، لكن في الداخل ما يحتاج إلى معالجة الآن", en: "The wall holds, but something inside needs attention now" },
-    review: { ar: "السور سليم، وبقيت أمور تستحق المراجعة", en: "The wall holds, and a few things are worth reviewing" },
-    clean: { ar: "السور سليم ولا شيء يدعو إلى القلق", en: "The wall holds and nothing is a worry" }
+    exposed: { ar: "في بيتك جهاز مكشوف للإنترنت", en: "A device in your home is open to the internet" },
+    urgent: { ar: "لا شيء مكشوف للإنترنت، لكن في الداخل ما يحتاج إلى معالجة الآن", en: "Nothing is open to the internet, but something inside needs attention now" },
+    review: { ar: "لا شيء مكشوف للإنترنت، وبقيت أمور تستحق المراجعة", en: "Nothing is open to the internet, and a few things are worth reviewing" },
+    clean: { ar: "لا شيء مكشوف ولا شيء يدعو إلى القلق", en: "Nothing is exposed and nothing is a worry" }
   };
 
   var LOG = {
@@ -223,7 +223,7 @@
     judge: { ar: "يرتب المحرك ما وجده بحسب خطورته", en: "The engine ranks the findings by severity" },
     done: { ar: "انتهى الفحص، فاضغط على أي جهاز", en: "Scan complete, tap any device" },
     fixed: { ar: "طبقت الحل فأعاد المحرك حكمه", en: "Fix applied, the engine judged again" },
-    sealed: { ar: "التأم السور", en: "The wall is closed" }
+    sealed: { ar: "أغلق المنفذ الممرر إلى الإنترنت", en: "The port that was open to the internet is closed" }
   };
 
   /* ---------- state ---------- */
@@ -248,20 +248,19 @@
   }
   function readPalette() {
     C.dark = !window.matchMedia("(prefers-color-scheme: light)").matches;
-    C.bg = cssVar("--bg-2", "#0A1024");
-    C.panel = cssVar("--panel", "#0F1730");
-    C.ink = cssVar("--ink", "#EAF0FB");
-    C.ink2 = cssVar("--ink-2", "#A7B4D4");
-    C.navy = cssVar("--navy", "#0033A0");
-    C.lite = cssVar("--navy-lite", "#4C70BC");
-    C.gold = cssVar("--signal", "#E8A13A");
-    C.crit = cssVar("--crit", "#FF6B5B");
-    C.high = cssVar("--high", "#F0904A");
-    C.med = cssVar("--med", "#E8C34A");
-    C.ok = cssVar("--ok", "#52C48D");
-    C.info = cssVar("--info", "#6FA8E8");
-    C.wall = C.dark ? "#C9D6F2" : "#3F5A9E";
-    C.wallShade = C.dark ? "#8FA3CF" : "#2C437F";
+    C.bg = cssVar("--bg-2", "#0D1826");
+    C.panel = cssVar("--panel", "#132338");
+    C.ink = cssVar("--ink", "#EEF3F9");
+    C.ink2 = cssVar("--ink-2", "#B0C0D4");
+    C.out = cssVar("--line-soft", "#17293F");
+    C.lite = cssVar("--link", "#6F8FB5");
+    C.scan = cssVar("--line", "#8DBCF0");
+    C.crit = cssVar("--crit", "#F0914A");
+    C.high = cssVar("--high", "#DCB665");
+    C.med = cssVar("--med", "#C9C48D");
+    C.ok = cssVar("--ok", "#82CFA7");
+    C.info = cssVar("--info", "#8DBCF0");
+    C.wall = cssVar("--wall", "#B0C0D4");
   }
   function rgba(col, a) {
     col = (col || "").trim();
@@ -492,7 +491,7 @@
     lastChange = { id: n.id, name: n.dev.name, before: before, after: after };
     autoPicked = null;
     n.bump = 1;
-    if (!reduce) particles.push({ t: "ring", x: n.x, y: n.y, life: 1, gold: true });
+    if (!reduce) particles.push({ t: "ring", x: n.x, y: n.y, life: 1, lit: true });
     if (n.dev.removed && selected === n.id) selected = null;
 
     log([LOG.fixed]);
@@ -501,7 +500,7 @@
     renderAll();
     kick();
 
-    /* the payoff is watching the wall seal, so make sure it is on screen */
+    /* the change to see is the opening that closes, so make sure it is on screen */
     var sealing = breaches.some(function (b) { return b.state === "sealing"; });
     var top = canvas.getBoundingClientRect().top;
     if (sealing && (top < 0 || top > window.innerHeight * 0.5)) {
@@ -755,8 +754,6 @@
       } else if (b.state === "sealing") {
         b.seal = Math.min(1, b.seal + dt * 1.25);
         if (b.seal >= 1) { b.state = "sealed"; log([LOG.sealed]); }
-      } else if (b.state === "open" && !reduce && Math.random() < dt * 5) {
-        particles.push({ t: "escape", x: b.x + (Math.random() - 0.5) * 10, y: wallY - 10, life: 1 });
       }
     });
     breaches = breaches.filter(function (b) { return b.state !== "sealed"; });
@@ -788,7 +785,6 @@
       if (p.t === "ping") p.life -= dt * 1.1;
       else if (p.t === "ring") p.life -= dt * 1.3;
       else if (p.t === "packet") p.p += dt * 1.5;
-      else if (p.t === "escape") { p.y -= 34 * dt; p.life -= dt * 0.9; }
     });
     particles = particles.filter(function (p) { return p.t === "packet" ? p.p < 2 : p.life > 0; });
   }
@@ -856,26 +852,22 @@
     } else if (kind === "iot") {
       ctx.arc(0, 0, s * 0.3, 0, Math.PI * 2); ctx.fill();
     } else if (kind === "unknown") {
-      ctx.font = "700 " + Math.round(s * 1.3) + "px 'Readex Pro', system-ui, sans-serif";
+      ctx.font = "600 " + Math.round(s * 1.3) + "px 'Readex Pro', system-ui, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("?", 0, s * 0.08);
     }
   }
 
-  function easeOutBack(t) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
 
-  function curvePoint(n, t) {
-    var mx = (hubX + n.x) / 2, my = (hubY + n.y) / 2 - 20;
-    var u = 1 - t;
-    return { x: u * u * hubX + 2 * u * t * mx + t * t * n.x, y: u * u * hubY + 2 * u * t * my + t * t * n.y };
-  }
+  function linkPoint(n, t) { return { x: hubX + (n.x - hubX) * t, y: hubY + (n.y - hubY) * t }; }
 
   function drawBackground() {
-    /* the internet above the wall, the home below it */
-    ctx.fillStyle = rgba(C.navy, C.dark ? 0.45 : 0.1);
+    /* the internet above the boundary, the home below it */
+    ctx.fillStyle = C.out;
     ctx.fillRect(0, 0, W, wallY + 2);
 
-    ctx.strokeStyle = rgba(C.lite, C.dark ? 0.28 : 0.24);
+    ctx.strokeStyle = rgba(C.lite, C.dark ? 0.26 : 0.22);
     ctx.lineWidth = 1;
     [0.36, 0.66, 1].forEach(function (k) {
       ctx.beginPath();
@@ -883,7 +875,7 @@
       ctx.stroke();
     });
 
-    /* where each side of the wall is */
+    /* what each side of the boundary is */
     ctx.font = "600 13px 'Readex Pro', system-ui, sans-serif";
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "right";
@@ -895,18 +887,8 @@
   function drawSweep() {
     if (phase !== "discover") return;
     var len = rx * 1.08, k = ry / rx;
-    ctx.save();
-    ctx.translate(hubX, hubY);
-    ctx.scale(1, k);
-    ctx.fillStyle = rgba(C.gold, 0.16);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, len, sweep - 0.6, sweep);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = rgba(C.gold, 0.85);
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = C.scan;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(hubX, hubY);
     ctx.lineTo(hubX + Math.cos(sweep) * len, hubY + Math.sin(sweep) * len * k);
@@ -918,118 +900,86 @@
       if (n.hub || !n.found || n.fade <= 0) return;
       var a = Math.min(1, n.appear) * n.fade;
       var col = phase === "ready" && n.sev ? sevColor(n.sev) : C.lite;
-      ctx.strokeStyle = rgba(col, 0.32 * a);
-      ctx.lineWidth = 1.3;
+      ctx.strokeStyle = rgba(col, 0.5 * a);
+      ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(hubX, hubY);
-      ctx.quadraticCurveTo((hubX + n.x) / 2, (hubY + n.y) / 2 - 20, n.x, n.y);
+      ctx.lineTo(n.x, n.y);
       ctx.stroke();
     });
   }
 
-  function drawWall(now) {
-    var body = 12, mh = 9, mw = 13, gap = 9;
+  /* the boundary is one straight line. Where the router forwards a port it has an
+     opening with a short jamb on each side, as on a plan */
+  function drawWall() {
+    var body = 6, from = 0;
     ctx.fillStyle = C.wall;
-    ctx.fillRect(0, wallY, W, body);
-    ctx.beginPath();
-    for (var x = 4; x < W; x += mw + gap) rr(x, wallY - mh, mw, mh + 1, 2);
-    ctx.fill();
-    ctx.fillStyle = C.wallShade;
-    ctx.fillRect(0, wallY + body - 3, W, 3);
-
-    breaches.forEach(function (b) {
-      var open = b.state === "forming" ? b.open : b.state === "sealing" ? 1 - b.seal : 1;
-      var gw = 26 * open;
-      var x0 = b.x - 13, x1 = b.x + 13, y0 = wallY - mh - 1, y1 = wallY + body + 1;
-
-      if (b.state === "sealing") {
-        /* the stones going back in, lit gold as they set */
-        ctx.fillStyle = rgba(C.gold, 0.9 * (1 - b.seal));
-        ctx.fillRect(x0, y0 + 2, x1 - x0, y1 - y0 - 2);
-      }
+    breaches.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (b) {
+      var gw = 28 * gapOf(b);
       if (gw < 0.6) return;
+      ctx.fillRect(from, wallY, b.x - gw / 2 - from, body);
+      from = b.x + gw / 2;
+    });
+    ctx.fillRect(from, wallY, W - from, body);
+    breaches.forEach(function (b) {
+      var gw = 28 * gapOf(b);
+      if (gw < 0.6) return;
+      ctx.fillStyle = C.crit;
+      ctx.fillRect(b.x - gw / 2 - 2, wallY - 5, 2, body + 10);
+      ctx.fillRect(b.x + gw / 2, wallY - 5, 2, body + 10);
+    });
+  }
+  function gapOf(b) { return b.state === "forming" ? b.open : b.state === "sealing" ? 1 - b.seal : 1; }
 
-      var gx0 = b.x - gw / 2, gx1 = b.x + gw / 2, hh = y1 - y0;
-      ctx.save();
-      ctx.fillStyle = C.bg;
+  /* the way in from the internet: through the opening, straight to the device */
+  function drawPaths() {
+    breaches.forEach(function (b) {
+      var n = b.node, p = gapOf(b);
+      if (p <= 0.01) return;
+      var y0 = wallY - 12, end = n.y - R - 9, y1 = y0 + (end - y0) * p;
+      ctx.strokeStyle = C.crit;
+      ctx.fillStyle = C.crit;
+      ctx.lineWidth = 1.75;
       ctx.beginPath();
-      ctx.moveTo(gx0, y0);
-      ctx.lineTo(gx0 + gw * 0.22, y0 + hh * 0.3);
-      ctx.lineTo(gx0 - 2, y0 + hh * 0.56);
-      ctx.lineTo(gx0 + gw * 0.14, y1);
-      ctx.lineTo(gx1 - gw * 0.1, y1);
-      ctx.lineTo(gx1 + 2, y0 + hh * 0.6);
-      ctx.lineTo(gx1 - gw * 0.2, y0 + hh * 0.34);
-      ctx.lineTo(gx1, y0);
+      ctx.moveTo(b.x, y0);
+      ctx.lineTo(b.x + (n.x - b.x) * p, y1);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(n.x, y1 + 5);
+      ctx.lineTo(n.x - 5, y1 - 4);
+      ctx.lineTo(n.x + 5, y1 - 4);
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = rgba(C.crit, 0.22 * open);
-      ctx.fill();
-      ctx.strokeStyle = rgba(C.crit, 0.95 * open);
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
     });
   }
 
-  function drawBeams(now) {
-    breaches.forEach(function (b) {
-      var n = b.node;
-      var p = b.state === "forming" ? b.open : b.state === "sealing" ? 1 - b.seal : 1;
-      if (p <= 0.01) return;
-      var bottom = n.y - R - 3, top = wallY + 12;
-      var yEnd = bottom + (top - bottom) * p;
-      ctx.save();
-      ctx.strokeStyle = rgba(C.crit, 0.92);
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 5]);
-      ctx.lineDashOffset = -now / 32;
-      ctx.beginPath();
-      ctx.moveTo(n.x, bottom);
-      ctx.lineTo(b.x, yEnd);
-      ctx.stroke();
-      ctx.restore();
-    });
-  }
-
+  /* a public scanner passes along the outside, and stops where it finds an opening */
   function drawCrawler() {
     if (phase !== "router" && phase !== "ready") return;
-    var y = Math.max(22, wallY * 0.5), x = crawler.x;
-    var hot = !!crawler.spot;
-    if (hot) {
-      var b = crawler.spot;
-      ctx.fillStyle = rgba(C.crit, 0.2);
-      ctx.beginPath();
-      ctx.moveTo(x, y + 5);
-      ctx.lineTo(b.x - 12, wallY - 9);
-      ctx.lineTo(b.x + 12, wallY - 9);
-      ctx.closePath();
-      ctx.fill();
-      ctx.font = "600 13px 'Readex Pro', system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillStyle = C.crit;
-      var label = T("ماسح عام رصد الثغرة", "A public scanner found the gap");
-      var half = ctx.measureText(label).width / 2 + 4;
-      ctx.fillText(label, Math.max(half, Math.min(W - half, x)), y - 11);
-    }
-    ctx.strokeStyle = hot ? C.crit : rgba(C.ink2, 0.95);
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.ellipse(x, y, 9, 5.5, 0, 0, Math.PI * 2);
-    ctx.stroke();
+    var y = wallY - 24, x = crawler.x, hot = !!crawler.spot;
     ctx.fillStyle = hot ? C.crit : C.ink2;
     ctx.beginPath();
-    ctx.arc(x + crawler.dir * 1.6, y, 2.4, 0, Math.PI * 2);
+    ctx.moveTo(x - 6, y);
+    ctx.lineTo(x + 6, y);
+    ctx.lineTo(x, y + 9);
+    ctx.closePath();
     ctx.fill();
+    ctx.font = (hot ? "600 " : "400 ") + "13px 'Readex Pro', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    var label = hot ? T("ماسح عام وجد المنفذ", "A public scanner found the port") : T("ماسح عام", "Public scanner");
+    var half = ctx.measureText(label).width / 2 + 4;
+    /* its name keeps clear of the words in the corner */
+    var side = ctx.measureText(T("الإنترنت", "The internet")).width + 34;
+    ctx.fillText(label, Math.max(half, Math.min(W - half - side, x)), y - 7);
   }
 
   function drawNode(n, now) {
     if (!n.found || n.fade <= 0) return;
     var t = Math.min(1, n.appear);
-    var pop = n.hub ? 1 : easeOutBack(t);
+    var pop = n.hub ? 1 : easeOut(t);
     var alpha = Math.min(1, t * 1.5) * n.fade;
     var base = n.hub ? R * 1.25 : R;
-    var r = base * Math.max(0.2, pop) * (1 + 0.14 * n.bump) * (hovered === n.id ? 1.08 : 1);
+    var r = base * Math.max(0.2, pop) * (1 + 0.05 * n.bump) * (hovered === n.id ? 1.05 : 1);
     var ready = phase === "ready";
     var ring = ready ? sevColor(n.sev) : C.lite;
 
@@ -1038,13 +988,13 @@
 
     if (selected === n.id && ready) {
       ctx.strokeStyle = C.ink;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, r + 6, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, r + 5, 0, Math.PI * 2);
       ctx.stroke();
     }
     if (n.probe > 0) {
-      ctx.strokeStyle = rgba(C.gold, 0.6 * n.probe);
+      ctx.strokeStyle = rgba(C.scan, 0.6 * n.probe);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(n.x, n.y, r + 4 + (1 - n.probe) * 14, 0, Math.PI * 2);
@@ -1056,7 +1006,7 @@
     ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = ring;
-    ctx.lineWidth = ready && (n.sev === "critical" || n.sev === "high") ? 3.5 : 2;
+    ctx.lineWidth = ready && (n.sev === "critical" || n.sev === "high") ? 3 : 1.75;
     ctx.stroke();
 
     ctx.translate(n.x, n.y);
@@ -1074,21 +1024,26 @@
     ctx.textBaseline = "alphabetic";
     var label = L(n.dev.name);
     var half = ctx.measureText(label).width / 2 + 3;
+    var lx = Math.max(half, Math.min(W - half, n.x)), ly = n.y + r + fs + 7;
+    /* a clear ground under the name, where a link passes */
+    ctx.strokeStyle = C.bg;
+    ctx.lineWidth = 5;
+    ctx.strokeText(label, lx, ly);
     ctx.fillStyle = selected === n.id && ready ? C.ink : C.ink2;
-    ctx.fillText(label, Math.max(half, Math.min(W - half, n.x)), n.y + r + fs + 7);
+    ctx.fillText(label, lx, ly);
     ctx.restore();
   }
 
   function drawParticles() {
     particles.forEach(function (p) {
       if (p.t === "ping") {
-        ctx.strokeStyle = rgba(C.gold, Math.max(0, p.life) * 0.75);
+        ctx.strokeStyle = rgba(C.scan, Math.max(0, p.life) * 0.75);
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(p.x, p.y, (1 - p.life) * 32 + 6, 0, Math.PI * 2);
         ctx.stroke();
       } else if (p.t === "ring") {
-        ctx.strokeStyle = rgba(p.gold ? C.gold : C.lite, Math.max(0, p.life) * 0.7);
+        ctx.strokeStyle = rgba(p.lit ? C.scan : C.lite, Math.max(0, p.life) * 0.7);
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.arc(p.x, p.y, (1 - p.life) * 46 + 8, 0, Math.PI * 2);
@@ -1096,15 +1051,10 @@
       } else if (p.t === "packet") {
         if (p.p < 0) return;
         var tt = p.p < 1 ? p.p : 2 - p.p;
-        var pt = curvePoint(p.node, tt);
-        ctx.fillStyle = rgba(C.gold, 0.95);
+        var pt = linkPoint(p.node, tt);
+        ctx.fillStyle = rgba(C.scan, 0.95);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (p.t === "escape") {
-        ctx.fillStyle = rgba(C.crit, Math.max(0, p.life) * 0.8);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
         ctx.fill();
       }
     });
@@ -1116,8 +1066,8 @@
     drawBackground();
     drawSweep();
     drawLinks();
-    drawBeams(now);
-    drawWall(now);
+    drawPaths();
+    drawWall();
     drawCrawler();
     nodes.forEach(function (n) { if (!n.hub) drawNode(n, now); });
     nodes.forEach(function (n) { if (n.hub) drawNode(n, now); });
