@@ -62,9 +62,14 @@ jobs:
       - name: Fetch the libraries, and wait when the repository is busy
         working-directory: android
         run: for i in 1 2 3 4; do ./gradlew :app:dependencies --no-daemon -q > /dev/null && break; sleep $((i * 40)); done
+      # Robolectric fetches its own copy of Android from there too, so it is kept between runs and asked for again
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('android/app/build.gradle.kts') }}
       - name: Kotlin engine parity tests (shared vectors)
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: for i in 1 2 3; do ./gradlew :app:testDebugUnitTest --no-daemon && exit 0; sleep $((i * 40)); done; exit 1
 
   android-build:
     runs-on: ubuntu-latest
